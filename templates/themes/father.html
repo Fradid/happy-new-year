@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-father" data-recipient="father" data-ambient="on">
+  {{fireworksCanvasHtml}}
+  <div class="father-deco-bg" aria-hidden="true">
+    <svg class="father-rays" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMin slice" fill="none">
+      <g stroke="#d4af64" stroke-opacity="0.12" stroke-width="1">
+        <path d="M600 0 L0 360"/>
+        <path d="M600 0 L180 540"/>
+        <path d="M600 0 L380 680"/>
+        <path d="M600 0 L600 700"/>
+        <path d="M600 0 L820 680"/>
+        <path d="M600 0 L1020 540"/>
+        <path d="M600 0 L1200 360"/>
+      </g>
+    </svg>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage father-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view father-env-view">
+      <p class="father-env-kicker" aria-hidden="true">СВЯТКОВЕ ЗАПРОШЕННЯ · {{year}}</p>
+      <button type="button" class="father-tux-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="father-tux" aria-hidden="true">
+          <span class="father-tux__body"></span>
+          <span class="father-tux__border"></span>
+          <span class="father-tux__lapel father-tux__lapel--left"></span>
+          <span class="father-tux__lapel father-tux__lapel--right"></span>
+          <span class="father-tux__card"><span>{{year}}</span></span>
+          <span class="father-tux__flap"></span>
+          <span class="father-tux__label">{{envelopeLabel}}</span>
+          <span class="father-tux__crest ambient-anim">
+            <span class="father-tux__crest-inner">{{sealMark}}</span>
+          </span>
+        </span>
+        <span class="father-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view father-card-view" aria-labelledby="greeting-title">
+      <div class="father-poster">
+        <div class="father-arch" aria-hidden="true"></div>
+        <div class="father-inner">
+          <header class="father-header">
+            <p class="father-crest-year" aria-hidden="true">{{year}}</p>
+            <div class="father-deco-line" aria-hidden="true">
+              <span></span><b></b><span></span>
+            </div>
+            <h1 id="greeting-title" class="father-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+          </header>
+
+          <div class="father-body" data-greeting-body>
+{{paragraphsHtml}}
+          </div>
+
+          <figure class="photo-frame father-frame {{photoStateClass}}">
+            <span class="father-bracket father-bracket--tl" aria-hidden="true"></span>
+            <span class="father-bracket father-bracket--tr" aria-hidden="true"></span>
+            <span class="father-bracket father-bracket--bl" aria-hidden="true"></span>
+            <span class="father-bracket father-bracket--br" aria-hidden="true"></span>
+            <div class="father-frame__mat">
+              {{photoInnerHtml}}
+            </div>
+          </figure>
+
+          <footer class="father-footer">
+            <div class="father-deco-line father-deco-line--sm" aria-hidden="true">
+              <span></span><b></b><span></span>
+            </div>
+            <p class="father-closing" data-greeting-closing>{{closing}}</p>
+            <button type="button" class="close-card-btn father-close-btn" data-close-card>Сховати в конверт</button>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

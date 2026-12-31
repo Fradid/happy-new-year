@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-padliuntii" data-recipient="padliuntii" data-ambient="on">
+  {{fireworksCanvasHtml}}
+  <div class="pad-backdrop" aria-hidden="true">
+    <div class="pad-speedlines ambient-anim"></div>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage pad-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view pad-env-view">
+      <p class="pad-env-kicker" aria-hidden="true">НІЧНИЙ ДРАЙВ · АЛЬПИ · {{year}}</p>
+      <button type="button" class="pad-folio-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="pad-folio" aria-hidden="true">
+          <span class="pad-folio__body"></span>
+          <span class="pad-folio__stripe"></span>
+          <span class="pad-folio__road"></span>
+          <span class="pad-folio__card"><span>{{year}}</span></span>
+          <span class="pad-folio__flap"></span>
+          <span class="pad-folio__label">{{envelopeLabel}}</span>
+          <span class="pad-folio__tag">GO · {{year}}</span>
+          <span class="pad-folio__seal">
+            <span>{{sealMark}}</span>
+          </span>
+        </span>
+        <span class="pad-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view pad-card-view" aria-labelledby="greeting-title">
+      <div class="pad-poster">
+        <div class="pad-stripe-header" aria-hidden="true">
+          <span>ALPINE STAGE</span>
+          <span class="pad-checker"></span>
+          <span>{{year}}</span>
+        </div>
+
+        <header class="pad-header">
+          <div class="pad-tacho" aria-hidden="true">
+            <svg viewBox="0 0 220 118" fill="none">
+              <path d="M22 104 A 88 88 0 0 1 198 104" stroke="#2d415a" stroke-width="10" stroke-linecap="round"/>
+              <path d="M22 104 A 88 88 0 0 1 164 34" stroke="#e3a948" stroke-width="10" stroke-linecap="round" stroke-dasharray="6 10"/>
+              <path d="M164 34 A 88 88 0 0 1 198 104" stroke="#d1323d" stroke-width="10" stroke-linecap="round"/>
+              <g class="pad-needle">
+                <line x1="110" y1="104" x2="174" y2="56" stroke="#f2f5f9" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="110" cy="104" r="8" fill="#d1323d" stroke="#f2f5f9" stroke-width="2.5"/>
+              </g>
+            </svg>
+            <span class="pad-tacho__year">{{year}}</span>
+          </div>
+
+          <h1 id="greeting-title" class="pad-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+
+          <div class="pad-jokes" aria-hidden="true">
+            <span class="pad-chip">⛽ ПОВНИЙ БАК</span>
+            <span class="pad-chip pad-chip--blink">↔ ПОВОРОТНИК ВКЛЮЧИ</span>
+            <span class="pad-chip">🏂 СВІЖИЙ ПУХ</span>
+          </div>
+        </header>
+
+        <figure class="pad-car-scene" aria-hidden="true">
+          <img
+            src="{{prefix}}assets/images/decorations/padliuntii/alpine-car-spot.webp"
+            alt=""
+            width="720"
+            height="405"
+            decoding="async"
+          >
+        </figure>
+
+        <div class="pad-content-grid">
+          <div class="pad-body-card">
+            <div class="pad-body" data-greeting-body>
+{{paragraphsHtml}}
+            </div>
+            <footer class="pad-footer">
+              <p class="pad-closing" data-greeting-closing>{{closing}}</p>
+              <button type="button" class="close-card-btn pad-close-btn" data-close-card>Закрити конверт</button>
+            </footer>
+          </div>
+
+          <aside class="pad-pass-col" aria-label="Фото">
+            <figure class="photo-frame pad-pass {{photoStateClass}}">
+              <div class="pad-pass__punch" aria-hidden="true"></div>
+              <div class="pad-pass__top" aria-hidden="true">
+                <span>RALLY &amp; SKI PASS</span>
+                <b>#{{year}}</b>
+              </div>
+              <div class="pad-pass__window">
+                {{photoInnerHtml}}
+              </div>
+              <figcaption class="pad-pass__cap" aria-hidden="true">
+                <span>VIP · {{recipientName}}</span>
+                <span class="pad-pass__stripe"></span>
+              </figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

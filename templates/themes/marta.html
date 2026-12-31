@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-marta" data-recipient="marta" data-ambient="on">
+  <div class="marta-sky" aria-hidden="true">
+    <svg class="marta-constellations" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <path d="M120 150 L210 110 L295 168 L360 120" stroke="#e6c67c" stroke-opacity="0.28" stroke-width="1"/>
+      <path d="M1080 120 L1160 175 L1255 130 L1320 205 L1215 245 Z" stroke="#a9a3db" stroke-opacity="0.3" stroke-width="1"/>
+      <path d="M180 620 L250 560 L320 595" stroke="#a9a3db" stroke-opacity="0.22" stroke-width="1"/>
+      <circle cx="120" cy="150" r="2.2" fill="#e6c67c"/>
+      <circle cx="210" cy="110" r="3" fill="#fff7de"/>
+      <circle cx="295" cy="168" r="2.2" fill="#e6c67c"/>
+      <circle cx="360" cy="120" r="2.6" fill="#d8d4f4"/>
+      <circle cx="1080" cy="120" r="2.5" fill="#e6c67c"/>
+      <circle cx="1160" cy="175" r="2" fill="#fff7de"/>
+      <circle cx="1255" cy="130" r="3" fill="#e6c67c"/>
+      <circle cx="1320" cy="205" r="2" fill="#a9a3db"/>
+      <circle cx="1215" cy="245" r="2.4" fill="#fff7de"/>
+      <circle cx="180" cy="620" r="2" fill="#d8d4f4"/>
+      <circle cx="250" cy="560" r="2.5" fill="#e6c67c"/>
+      <circle cx="320" cy="595" r="2" fill="#fff7de"/>
+    </svg>
+    <div class="marta-moon"></div>
+    <div class="marta-twinkle ambient-anim">
+      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+    </div>
+    <svg class="marta-horizon" viewBox="0 0 1440 160" preserveAspectRatio="xMidYMax slice" fill="none">
+      <path d="M0 112 Q 260 66 540 104 T 1090 88 T 1440 106 L1440 160 L0 160 Z" fill="#13152a"/>
+      <path d="M0 128 Q 360 98 720 122 T 1440 114 L1440 160 L0 160 Z" fill="#0e1022"/>
+      <g transform="translate(1160 72)" fill="#13152a">
+        <ellipse cx="14" cy="22" rx="10" ry="8"/>
+        <circle cx="12" cy="12" r="6"/>
+        <path d="M7 9 L6 2 L11 6 M13 6 L18 2 L17 9"/>
+        <path d="M23 23 Q 33 21 31 12" stroke="#13152a" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+      <g transform="translate(1206 70)" fill="#13152a">
+        <ellipse cx="16" cy="24" rx="12" ry="9"/>
+        <circle cx="22" cy="13" r="6.5"/>
+        <ellipse cx="26" cy="13" rx="3" ry="5" transform="rotate(14 26 13)"/>
+        <path d="M4 22 L0 14" stroke="#13152a" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage marta-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view marta-env-view">
+      <p class="marta-env-kicker" aria-hidden="true">AIR MAIL · {{year}}</p>
+      <button type="button" class="marta-airmail-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="marta-airmail" aria-hidden="true">
+          <span class="marta-airmail__frame">
+            <span class="marta-airmail__inner">
+              <span class="marta-airmail__stamp">
+                <svg viewBox="0 0 28 28" fill="none"><path d="M14 2l2.8 8.4L25 13l-8.2 2.6L14 24l-2.8-8.4L3 13l8.2-2.6Z" fill="currentColor"/></svg>
+                <b>{{year}}</b>
+              </span>
+              <span class="marta-airmail__postmark">STAR · POST</span>
+              <span class="marta-airmail__flap"></span>
+              <span class="marta-airmail__letter"></span>
+              <span class="marta-airmail__label">{{envelopeLabel}}</span>
+              <span class="marta-airmail__seal">
+                <svg viewBox="0 0 40 40" fill="none"><path d="M20 2l4.8 13.2L38 20l-13.2 4.8L20 38l-4.8-13.2L2 20l13.2-4.8Z" fill="currentColor"/></svg>
+                <span>{{sealMark}}</span>
+              </span>
+            </span>
+          </span>
+        </span>
+        <span class="marta-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view marta-card-view" aria-labelledby="greeting-title">
+      <header class="marta-hero">
+        <div class="marta-hero__meta">
+          <span>AIR MAIL · № 2027</span>
+          <span aria-hidden="true">✦</span>
+          <span>ДЛЯ ЗІРОЧКИ</span>
+        </div>
+        <h1 id="greeting-title" class="marta-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+      </header>
+
+      <div class="marta-split">
+        <div class="marta-letter-panel">
+          <div class="marta-body" data-greeting-body>
+{{paragraphsHtml}}
+          </div>
+          <footer class="marta-footer">
+            <p class="marta-closing" data-greeting-closing>{{closing}}</p>
+            <button type="button" class="close-card-btn marta-close-btn" data-close-card>Скласти листівку</button>
+          </footer>
+        </div>
+
+        <aside class="marta-gallery" aria-label="Кадр">
+          <figure class="photo-frame marta-film {{photoStateClass}}">
+            <div class="marta-film__sprockets" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="marta-film__window">
+              <span class="marta-vf marta-vf--tl" aria-hidden="true"></span>
+              <span class="marta-vf marta-vf--tr" aria-hidden="true"></span>
+              <span class="marta-vf marta-vf--bl" aria-hidden="true"></span>
+              <span class="marta-vf marta-vf--br" aria-hidden="true"></span>
+              {{photoInnerHtml}}
+            </div>
+            <div class="marta-film__sprockets marta-film__sprockets--bottom" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <figcaption class="marta-film__meta" aria-hidden="true">
+              <span>FRAME 27</span>
+              <span>ISO 2027</span>
+            </figcaption>
+          </figure>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

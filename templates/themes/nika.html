@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-nika" data-recipient="nika" data-ambient="on">
+  <div class="nika-sunbeams ambient-anim" aria-hidden="true"></div>
+  <div class="nika-dust ambient-anim" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage nika-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view nika-env-view">
+      <p class="nika-kicker" aria-hidden="true">Чайна листівка · {{year}}</p>
+      <button type="button" class="nika-pouch-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="nika-pouch" aria-hidden="true">
+          <span class="nika-pouch__body"></span>
+          <span class="nika-pouch__inner">
+            <span class="nika-pouch__note">{{year}}</span>
+          </span>
+          <span class="nika-pouch__fold"></span>
+          <span class="nika-pouch__ribbon"></span>
+          <span class="nika-pouch__tag">
+            <span class="nika-pouch__tag-hole"></span>
+            <span class="nika-pouch__tag-text">{{envelopeLabel}}</span>
+          </span>
+          <span class="nika-pouch__seal">
+            <span class="nika-pouch__seal-mark">{{sealMark}}</span>
+          </span>
+        </span>
+        <span class="nika-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view nika-card-view" aria-labelledby="greeting-title">
+      <div class="nika-spread">
+        <div class="nika-letter">
+          <header class="nika-header">
+            <div class="nika-teapot-wrap" aria-hidden="true">
+              <div class="nika-steam ambient-anim">
+                <span></span><span></span><span></span>
+              </div>
+              <svg class="nika-teapot" viewBox="0 0 180 96" fill="none">
+                <ellipse cx="90" cy="84" rx="72" ry="6" fill="#e5d9c7"/>
+                <path d="M18 82c12-1 18-3 28-1" stroke="#b8a58e" stroke-width="1.2" stroke-linecap="round"/>
+                <path d="M112 72c-1 8-2 10 12 10s15-2 14-10" fill="#fffaf3" stroke="#4e3528" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M108 58h34c0 12-5 20-17 20s-17-8-17-20Z" fill="#fffaf3" stroke="#4e3528" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M111 61h28" stroke="#6b7a5e" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                <path d="M142 62c7 0 9 9 0 11" stroke="#4e3528" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M36 53c-10-1-17-9-17-16 0-3 2-5 5-4 6 2 8 9 14 11" fill="#b55d42" stroke="#4e3528" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M84 44c10-6 18 2 16 14-1 9-8 14-18 14" stroke="#4e3528" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M34 52c0-17 11-26 26-26s26 9 26 26c0 16-8 28-26 28S34 68 34 52Z" fill="#b55d42" stroke="#4e3528" stroke-width="1.9"/>
+                <path d="M40 48c2-11 9-16 17-17" stroke="#f7e4d8" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/>
+                <path d="M44 27c4-4 28-4 32 0" fill="#9e4a31" stroke="#4e3528" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="60" cy="19" r="5" fill="#d9896c" stroke="#4e3528" stroke-width="1.8"/>
+                <path d="M88 80c6-4 12-4 16 2-6 3-11 2-16-2Z" fill="#6b7a5e"/>
+                <path d="M150 78c6-5 11-3 14 2-6 2-10 1-14-2Z" fill="#829172"/>
+              </svg>
+            </div>
+            <p class="nika-issue">{{year}} · тепла розмова за чаєм</p>
+            <h1 id="greeting-title" class="nika-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+            <div class="nika-tea-rule" aria-hidden="true">
+              <span></span>
+              <svg viewBox="0 0 28 16" fill="none"><path d="M2 13C7 4 19 2 26 3c-2 8-12 13-24 10Z" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c8-3 15-5 24-10" stroke="currentColor" stroke-width="1"/></svg>
+              <span></span>
+            </div>
+          </header>
+
+          <div class="nika-body" data-greeting-body>
+{{paragraphsHtml}}
+          </div>
+
+          <footer class="nika-footer">
+            <p class="nika-closing" data-greeting-closing>{{closing}}</p>
+            <button type="button" class="close-card-btn nika-close-btn" data-close-card>Скласти в конверт</button>
+          </footer>
+        </div>
+
+        <aside class="nika-side" aria-label="Фото та декор">
+          <div class="nika-tag-note" aria-hidden="true">
+            <span class="nika-tag-note__pin"></span>
+            <span>для {{recipientName}}</span>
+          </div>
+
+          <figure class="photo-frame nika-polaroid {{photoStateClass}}">
+            <span class="nika-tape nika-tape--left" aria-hidden="true"></span>
+            <span class="nika-tape nika-tape--right" aria-hidden="true"></span>
+            <div class="nika-polaroid__window">
+              {{photoInnerHtml}}
+            </div>
+            <figcaption class="nika-polaroid__cap" aria-hidden="true">{{recipientName}} · {{year}}</figcaption>
+          </figure>
+
+          <img
+            class="nika-cat"
+            src="{{prefix}}assets/images/decorations/nika/sleeping-cat.webp"
+            alt=""
+            aria-hidden="true"
+            width="265"
+            height="151"
+            loading="lazy"
+            decoding="async"
+          >
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

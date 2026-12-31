@@ -1,33 +1,36 @@
-# Happy New Year — Cozy Modern Greeting Cards
+# Happy New Year — Personalized New Year Greeting Cards
 
-A static, zero-dependency greeting-cards site built with plain HTML, CSS, vanilla JavaScript, and a stdlib Python 3 generator (`scripts/build.py`). Each recipient gets a tactile envelope cover, a warm stationery card, a subtle individual accent palette, and an optional personal portrait frame.
+A static, zero-dependency greeting-cards site built with plain HTML, CSS, vanilla JavaScript, and a Python 3 generator (`scripts/build.py`). Each of the 8 recipients has a distinct visual world — custom layout, background, palette, typography, envelope animation, photo-frame design, and Hybrid decorative art (optimized local WebP illustrations + CSS/SVG).
 
 ## Project Structure
 
 ```text
 happy-new-year/
-├── archive/                 # Untouched original 8 HTML cards (used by --verify)
+├── archive/                       # Untouched original 8 HTML cards (used by --verify)
 ├── assets/
 │   ├── css/
-│   │   ├── tokens.css       # Shared palette, typography, per-recipient accents
-│   │   ├── envelope.css     # Tactile layered envelope cover & flap animation
-│   │   └── card.css         # Card layout, photo frame/placeholder, snow, landing
+│   │   ├── base.css               # Shared resets, focus/a11y, state hooks, reduced-motion
+│   │   ├── landing.css            # Privacy-safe landing cover styles
+│   │   └── themes/<slug>.css      # 8 independent visual worlds
 │   ├── images/
 │   │   ├── favicon.svg
-│   │   ├── og-cover.png     # 1200×630 Open Graph preview image
-│   │   └── <slug>/          # Optional portrait.webp for each recipient
+│   │   ├── og-cover.png           # 1200×630 Open Graph preview image
+│   │   ├── decorations/<slug>/    # Optimized decorative WebP spot illustrations
+│   │   └── <slug>/                # Drop-in portrait.webp folder for each recipient
 │   └── js/
-│       └── card.js          # Open/close state machine, snow toggle, sparkles
+│       └── core.js                # Shared open/close state machine, focus, Escape, ambient toggle, sparks
 ├── data/
-│   └── recipients.json      # Single source of truth for all cards
+│   └── recipients.json            # Verbatim texts + siteUrl + per-recipient theme config
 ├── scripts/
-│   └── build.py             # Generates HTML pages and runs integrity checks
+│   ├── build.py                   # Generates HTML pages and runs strict --verify checks
+│   └── optimize_assets.py         # Pillow WebP resizer/compressor & size-budget reporter
 ├── templates/
-│   ├── card.html
-│   └── index.html
-├── index.html               # Privacy-safe landing page (no recipient links/names)
-├── <slug>.html              # Generated card page (./ asset prefix)
-└── <slug>/index.html        # Clean-URL alias (../ asset prefix)
+│   ├── index.html                 # Privacy-safe landing page template
+│   ├── partials/                  # Shared <head> meta & ambient pause/play toggle
+│   └── themes/<slug>.html         # 8 individual card & envelope templates
+├── index.html                     # Generated privacy-safe landing page
+├── <slug>.html                    # Generated card page (./ asset prefix)
+└── <slug>/index.html              # Clean-URL alias (../ asset prefix)
 ```
 
 ## Build & Verify
@@ -73,10 +76,10 @@ Note: `python3 scripts/build.py --verify` checks verbatim equality against `arch
 
 ## Adding a New Recipient
 
-1. Create `assets/images/<new-slug>/.gitkeep` (or place `portrait.webp` there directly).
-2. Add a `[data-recipient="<new-accent>"]` accent block in `assets/css/tokens.css` (optional; otherwise defaults to forest green and burgundy).
-3. Add a new object to `recipients` in `data/recipients.json` with `slug`, `recipientName`, `envelopeLabel`, `inviteText`, `pageTitle`, `metaDescription`, `accent`, `sealMark`, `fireworks`, `photo`, `heading`, `paragraphs`, `closing`, and `sourceFile` (only needed if `--verify` checks against `archive/`).
-4. Run `python3 scripts/build.py`.
+1. Create `assets/images/<new-slug>/.gitkeep` (or place `portrait.webp` there directly) and optional decorative WebPs under `assets/images/decorations/<new-slug>/`.
+2. Create `templates/themes/<new-slug>.html` and `assets/css/themes/<new-slug>.css`.
+3. Add a new object to `recipients` in `data/recipients.json` with `slug`, `recipientName`, `envelopeLabel`, `inviteText`, `pageTitle`, `metaDescription`, `accent`, `sealMark`, `fireworks`, `photo`, `heading`, `paragraphs`, `closing`, and `theme` (`template`, `stylesheet`, `colorScheme`, `themeColor`, `googleFontsUrl`, `openDuration`, `closeDuration`, `hasAmbient`, `fireworks`, `decorations`). Include `sourceFile` only if `--verify` should compare against `archive/`.
+4. Run `python3 scripts/build.py && python3 scripts/build.py --verify`.
 
 ## Local Preview (Simulating GitHub Pages Subpath `/happy-new-year/`)
 
@@ -95,15 +98,7 @@ Then open:
 
 ## Open Graph Previews (`siteUrl`)
 
-By default `siteUrl` in `data/recipients.json` is `""`, so `og:image` uses relative paths (`./assets/images/og-cover.png` or `../assets/images/og-cover.png`). Relative paths work everywhere in browsers, though some messaging apps (Telegram, Signal, WhatsApp, iMessage) require an absolute `https://` URL to display preview cards.
-
-Once deployed, set `siteUrl` in `data/recipients.json`:
-
-```json
-"siteUrl": "https://<username>.github.io/happy-new-year"
-```
-
-Then rebuild and re-verify:
+`siteUrl` in `data/recipients.json` is set to `"https://fradid.github.io/happy-new-year"` so `og:image` tags emit absolute `https://` URLs for messaging-app link previews (Telegram, Signal, WhatsApp, iMessage). Update it only if you move to a custom domain or different repository, then rebuild:
 
 ```sh
 python3 scripts/build.py && python3 scripts/build.py --verify

@@ -26,7 +26,21 @@
         "побільше вайбових чайних церемоній. нехай нона завжди буде поруч, радує і підтримує тебе. та і загалом, щоб життя здавалося хоч трошки як в котиків ахах",
         "і наостанок нехай цей, новий рік, буде набагато кращим ніж минулий, багато файних спогадів залишив і привніс цікавих несподіванок)"
       ],
-      "closing": "з новим роком, киця!🌸💖☃️"
+      "closing": "з новим роком, киця!🌸💖☃️",
+      "theme": {
+        "template": "themes/nika.html",
+        "stylesheet": "assets/css/themes/nika.css",
+        "colorScheme": "light",
+        "themeColor": "#f2ede2",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 720,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": [
+          "assets/images/decorations/nika/sleeping-cat.webp"
+        ]
+      }
     },
     {
       "slug": "marta",
@@ -53,7 +67,19 @@
         "бажаю тобі сяяти всюди де б і з ким би ти не була, адже ти справжня зірочка з дуже осліплюючою посмішкою⭐️ завжди вір в себе, у тебе все вийде, я тобі це обіцяю і вірю в тебе)",
         "наостанок хотілося б побажати побільше світлих моментів в новому році, побільше цікавих знайомств, файних кадрів і подорожей, нехай цей рік запамʼятається як один з найкращих або хоча б не гіршим ніж минулий ахах"
       ],
-      "closing": "з новим роком, зірочка!🎄💖❄️"
+      "closing": "з новим роком, зірочка!🎄💖❄️",
+      "theme": {
+        "template": "themes/marta.html",
+        "stylesheet": "assets/css/themes/marta.css",
+        "colorScheme": "dark",
+        "themeColor": "#1b1f3b",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Onest:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap",
+        "openDuration": 760,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": []
+      }
     },
     {
       "slug": "mother",
@@ -79,7 +105,22 @@
         "побільше щастя в новому році. бажаю тобі не тримати майже все в собі, бо інколи ти любиш шось приховати і потім просто вибухаєш.",
         "і наостанок хотілося б побажати більше ось таких самостійних подорожей, як в Чорногорію. побільше файних і яскравих моментів, нехай цей рік запамʼятається як один із найкращих, або хоча б не гіршим за попередній ахаха"
       ],
-      "closing": "з новим роком, найкраща мама!"
+      "closing": "з новим роком, найкраща мама!",
+      "theme": {
+        "template": "themes/mother.html",
+        "stylesheet": "assets/css/themes/mother.css",
+        "colorScheme": "light",
+        "themeColor": "#d8ebf0",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 740,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": [
+          "assets/images/decorations/mother/montenegro-peaks.webp",
+          "assets/images/decorations/mother/alpine-blossom.webp"
+        ]
+      }
     },
     {
       "slug": "father",
@@ -103,7 +144,19 @@
         "бажаю тобі стати більш впевненішим в цьому році, менше задумуватися над дурницями, загалом менше думати і бачити перед носом тільки сьогоднішній день, адже ми не знаємо, що буде завтра. бажаю тобі побільше кінського здоровʼя.",
         "побільше грошей і нехай цей рік стане одним з найкращих."
       ],
-      "closing": "з новим роком, мій любий тато!"
+      "closing": "з новим роком, мій любий тато!",
+      "theme": {
+        "template": "themes/father.html",
+        "stylesheet": "assets/css/themes/father.css",
+        "colorScheme": "dark",
+        "themeColor": "#101526",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 720,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": true,
+        "decorations": []
+      }
     },
     {
       "slug": "sister",
@@ -130,7 +183,19 @@
         "бажаю тобі сяяти всюди де б і з ким ти не була, так само як сяє твій легкий макіяж. завжди вір у себе, у тебе все вийде, я в тебе вірю і якщо треба буде, то підтримаю.",
         "і наостанок я б хотів побажати побільше файних і яскравих моментів в новому році, нехай цей рік запамʼятається як один з найкращих, або хоча б не гіршим за минулі ахах побільше подорожей, фоточок та грошей)"
       ],
-      "closing": "з новим роком, улюблена сестричка!"
+      "closing": "з новим роком, улюблена сестричка!",
+      "theme": {
+        "template": "themes/sister.html",
+        "stylesheet": "assets/css/themes/sister.css",
+        "colorScheme": "light",
+        "themeColor": "#f5e7e8",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500;1,600&display=swap",
+        "openDuration": 700,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": []
+      }
     },
     {
       "slug": "yulia",
@@ -157,7 +222,22 @@
         "а також до цього всього бажаю навчитися кататися на якихось лижах чи там сноуборді аахах бажаю тобі добиватися всього, чого тобі захочеться, не опускати руки і невпинно йти до своєї мети! нехай цей, новий рік, буде наповнений файними барвами, нехай він буде набагато кращим ніж минулий і нехай після цього, нового року, у тебе залишиться багато файних спогадів і історій)",
         "у тебе все вийде, я в тебе вірю!"
       ],
-      "closing": "з новим роком, сонечко!🌸☃️🫶🏽"
+      "closing": "з новим роком, сонечко!🌸☃️🫶🏽",
+      "theme": {
+        "template": "themes/yulia.html",
+        "stylesheet": "assets/css/themes/yulia.css",
+        "colorScheme": "light",
+        "themeColor": "#dce8d3",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600&family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 760,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": [
+          "assets/images/decorations/yulia/highland-vignette.webp",
+          "assets/images/decorations/yulia/meadow-clover.webp"
+        ]
+      }
     },
     {
       "slug": "sofiia",
@@ -184,7 +264,21 @@
         "бажаю тобі файних відносин. нарешті дійти до 100к в бравлі. щоб володька менше мішав тобі спати ахаха",
         "і наостанок хотілося б побажати побільше файних і яскравих моментів в новому році, нехай він запамʼятається як найкращий, або хоча б не гірший за попередній ахаха побільше фоточок/відео, грошей і файних шмоток ахахах"
       ],
-      "closing": "з новим роком, любімка Софійка!"
+      "closing": "з новим роком, любімка Софійка!",
+      "theme": {
+        "template": "themes/sofiia.html",
+        "stylesheet": "assets/css/themes/sofiia.css",
+        "colorScheme": "light",
+        "themeColor": "#eadfd5",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 720,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": false,
+        "decorations": [
+          "assets/images/decorations/sofiia/hygge-candle-mug.webp"
+        ]
+      }
     },
     {
       "slug": "padliuntii",
@@ -210,7 +304,21 @@
         "побільше грошей. щоб лільтус менше довбала.",
         "і наостанок побільше файних і яскравих моментів в новому році, було б файно, якби цей рік запамʼятався як один з найкращих."
       ],
-      "closing": "з новим роком, дурний падлюнтій!"
+      "closing": "з новим роком, дурний падлюнтій!",
+      "theme": {
+        "template": "themes/padliuntii.html",
+        "stylesheet": "assets/css/themes/padliuntii.css",
+        "colorScheme": "dark",
+        "themeColor": "#0c1624",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600&family=Unbounded:wght@500;600;700&display=swap",
+        "openDuration": 680,
+        "closeDuration": 260,
+        "hasAmbient": true,
+        "fireworks": true,
+        "decorations": [
+          "assets/images/decorations/padliuntii/alpine-car-spot.webp"
+        ]
+      }
     }
   ]
 }

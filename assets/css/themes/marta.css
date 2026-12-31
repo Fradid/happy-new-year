@@ -1,0 +1,506 @@
+.theme-marta {
+  --indigo: #1b1f3b;
+  --violet: #322f5c;
+  --ivory: #f8f4ec;
+  --lavender: #a9a3db;
+  --gold: #e6c67c;
+  --ink-dark: #242640;
+  --ink-muted: #525474;
+  --focus-ring: #e6c67c;
+  --toggle-bg: rgba(27, 31, 59, 0.82);
+  --toggle-border: rgba(230, 198, 124, 0.38);
+  --toggle-ink: #f8f4ec;
+  --toggle-accent: #e6c67c;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-ui: "Onest", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  background-color: var(--indigo);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 0%, #3a376c 0%, transparent 65%),
+    linear-gradient(180deg, #1b1f3b 0%, #27274f 58%, #1a1c36 100%);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+}
+
+.marta-sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.marta-constellations {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.marta-moon {
+  position: absolute;
+  top: 7%;
+  right: 11%;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  box-shadow: inset -18px 8px 0 0 #f4e8c1;
+  filter: drop-shadow(0 0 18px rgba(230, 198, 124, 0.36));
+  opacity: 0.92;
+}
+
+.marta-twinkle span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff7de;
+  box-shadow: 0 0 8px rgba(230, 198, 124, 0.8);
+  animation: marta-star 4.6s ease-in-out infinite;
+}
+
+.marta-twinkle span:nth-child(1) { top: 14%; left: 18%; }
+.marta-twinkle span:nth-child(2) { top: 28%; left: 42%; width: 4px; height: 4px; animation-delay: -1.2s; }
+.marta-twinkle span:nth-child(3) { top: 20%; right: 28%; animation-delay: -2.4s; }
+.marta-twinkle span:nth-child(4) { top: 44%; left: 10%; animation-delay: -3.1s; }
+.marta-twinkle span:nth-child(5) { top: 52%; right: 14%; width: 4px; height: 4px; animation-delay: -0.7s; }
+.marta-twinkle span:nth-child(6) { top: 68%; left: 26%; animation-delay: -2.8s; }
+.marta-twinkle span:nth-child(7) { top: 34%; left: 74%; animation-delay: -1.9s; }
+.marta-twinkle span:nth-child(8) { top: 10%; left: 58%; animation-delay: -3.9s; }
+
+@keyframes marta-star {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+.marta-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+}
+
+.marta-stage {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding:
+    max(4.5rem, calc(env(safe-area-inset-top) + 3.2rem))
+    max(1rem, env(safe-area-inset-right))
+    max(3.5rem, calc(env(safe-area-inset-bottom) + 2.2rem))
+    max(1rem, env(safe-area-inset-left));
+}
+
+.marta-env-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  transition: opacity 0.36s ease, transform 0.42s ease;
+}
+
+.marta-env-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+}
+
+.marta-airmail-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0.5rem;
+  width: min(440px, calc(100vw - 2rem));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.35rem;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 10px;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marta-airmail-btn:hover { transform: translateY(-5px); }
+.marta-airmail-btn:active { transform: scale(0.985); }
+
+.marta-airmail {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.62 / 1;
+  perspective: 1100px;
+}
+
+.marta-airmail__frame {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border-radius: 8px;
+  padding: 7px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e6c67c 0 12px,
+    #25274a 12px 22px,
+    #a9a3db 22px 34px,
+    #25274a 34px 44px
+  );
+  box-shadow: 0 26px 50px -22px rgba(7, 8, 22, 0.78);
+}
+
+.marta-airmail__inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(155deg, #252950 0%, #1d2040 100%);
+  border: 1px solid rgba(230, 198, 124, 0.32);
+  overflow: hidden;
+}
+
+.marta-airmail__stamp {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 46px;
+  height: 52px;
+  border: 1.5px dashed rgba(36, 38, 64, 0.55);
+  border-radius: 3px;
+  background: rgba(230, 198, 124, 0.25);
+  color: var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  z-index: 6;
+}
+
+.marta-airmail__stamp svg { width: 18px; height: 18px; color: #b58d33; }
+.marta-airmail__stamp b { font-family: var(--font-mono); font-size: 0.6rem; color: var(--ink-dark); }
+
+.marta-airmail__postmark {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  color: rgba(248, 244, 236, 0.68);
+  transform: rotate(-4deg);
+  z-index: 6;
+}
+
+.marta-airmail__letter {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 12%;
+  bottom: 8%;
+  background: var(--ivory);
+  border-radius: 3px;
+  z-index: 2;
+  transform: translateY(6%);
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marta-airmail__flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 56%;
+  background: linear-gradient(180deg, #323768 0%, #262a53 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 96%);
+  transform-origin: top center;
+  transition: transform 0.56s cubic-bezier(0.22, 1, 0.36, 1), z-index 0s linear 0.2s;
+  z-index: 4;
+}
+
+.marta-airmail__label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16%;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.45rem, 4.5vw, 1.95rem);
+  font-weight: 600;
+  color: var(--ink-dark);
+  z-index: 6;
+}
+
+.marta-airmail__seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  filter: drop-shadow(0 0 12px rgba(230, 198, 124, 0.5));
+  z-index: 7;
+  transition: opacity 0.28s ease, transform 0.36s ease;
+}
+
+.marta-airmail__seal svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.marta-airmail__seal span {
+  position: relative;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.marta-invite {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ivory);
+  padding: 0.44rem 1.05rem;
+  border-radius: 999px;
+  background: rgba(50, 47, 92, 0.72);
+  border: 1px solid rgba(230, 198, 124, 0.38);
+}
+
+.card-stage[data-state="opening"] .marta-airmail-btn { pointer-events: none; }
+.card-stage[data-state="opening"] .marta-airmail__seal { opacity: 0; transform: translate(-50%, -68%) scale(1.25); }
+.card-stage[data-state="opening"] .marta-airmail__flap { transform: rotateX(-176deg); z-index: 1; }
+.card-stage[data-state="opening"] .marta-airmail__letter { transform: translateY(-34%); transition-delay: 0.14s; }
+.card-stage[data-state="opening"] .marta-env-view { opacity: 0; transform: translateY(-10px); transition-delay: 0.48s; }
+
+.marta-card-view {
+  width: 100%;
+  max-width: 1020px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.4s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  .card-stage[data-state="open"] .marta-card-view {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+.marta-hero {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.3rem);
+}
+
+.marta-hero__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 198, 124, 0.36);
+  background: rgba(27, 31, 59, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+}
+
+.marta-title {
+  margin: 0.85rem 0 0;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+.marta-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(270px, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 2.6rem);
+  align-items: start;
+}
+
+.marta-letter-panel {
+  background: var(--ivory);
+  color: var(--ink-dark);
+  border-radius: 10px;
+  padding: clamp(1.65rem, 4.2vw, 2.85rem);
+  border: 1px solid rgba(230, 198, 124, 0.45);
+  box-shadow: 0 26px 54px -26px rgba(6, 7, 20, 0.72);
+}
+
+.marta-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.12rem;
+}
+
+.marta-body p {
+  margin: 0;
+  font-size: clamp(0.975rem, 1.65vw, 1.045rem);
+  line-height: 1.72;
+  color: var(--ink-dark);
+  text-wrap: pretty;
+}
+
+.marta-footer {
+  margin-top: 2rem;
+  padding-top: 1.35rem;
+  border-top: 1px solid rgba(50, 47, 92, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+.marta-closing {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.38rem, 3vw, 1.8rem);
+  font-weight: 600;
+  font-style: italic;
+  color: #3a346e;
+}
+
+.marta-close-btn {
+  border-radius: 999px;
+  border: 1px solid rgba(50, 47, 92, 0.34);
+  background: transparent;
+  color: var(--ink-dark);
+}
+
+.marta-close-btn:hover {
+  border-color: #3a346e;
+  background: rgba(169, 163, 219, 0.2);
+}
+
+.marta-gallery {
+  display: flex;
+  justify-content: center;
+}
+
+.marta-film {
+  width: 100%;
+  max-width: 330px;
+  background: #121326;
+  border: 1px solid rgba(169, 163, 219, 0.28);
+  border-radius: 8px;
+  padding: 0.65rem 0.7rem 0.85rem;
+  box-shadow: 0 24px 48px -22px rgba(4, 5, 16, 0.8);
+}
+
+.marta-film__sprockets {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.25rem 0.55rem;
+}
+
+.marta-film__sprockets--bottom {
+  padding: 0.55rem 0.25rem 0.35rem;
+}
+
+.marta-film__sprockets span {
+  width: 18px;
+  height: 9px;
+  border-radius: 2px;
+  background: rgba(248, 244, 236, 0.14);
+}
+
+.marta-film__window {
+  position: relative;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.marta-vf {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--gold);
+  border-style: solid;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.82;
+}
+
+.marta-vf--tl { top: 10px; left: 10px; border-width: 1.5px 0 0 1.5px; }
+.marta-vf--tr { top: 10px; right: 10px; border-width: 1.5px 1.5px 0 0; }
+.marta-vf--bl { bottom: 10px; left: 10px; border-width: 0 0 1.5px 1.5px; }
+.marta-vf--br { bottom: 10px; right: 10px; border-width: 0 1.5px 1.5px 0; }
+
+.marta-film .photo-placeholder {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(169, 163, 219, 0.22), transparent 62%),
+    linear-gradient(170deg, #212447 0%, #191b36 100%);
+  padding: 1.5rem;
+  gap: 0.75rem;
+}
+
+.marta-film .photo-placeholder__initial {
+  font-family: var(--font-serif);
+  font-size: 4.5rem;
+  font-style: italic;
+  color: var(--gold);
+  opacity: 0.26;
+  line-height: 1;
+}
+
+.marta-film .photo-placeholder__mark {
+  width: 28px;
+  height: 1px;
+  background: var(--gold);
+  opacity: 0.75;
+}
+
+.marta-film .photo-placeholder__caption {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: rgba(248, 244, 236, 0.8);
+}
+
+.marta-film__meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  opacity: 0.8;
+  padding: 0 0.2rem;
+}
+
+@media (max-width: 820px) {
+  .marta-split {
+    grid-template-columns: 1fr;
+  }
+
+  .marta-moon {
+    width: 48px;
+    height: 48px;
+    top: 6%;
+    right: 7%;
+  }
+
+  .marta-footer {
+    align-items: center;
+    text-align: center;
+  }
+}

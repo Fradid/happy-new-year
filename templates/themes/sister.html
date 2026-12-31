@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-sister" data-recipient="sister" data-ambient="on">
+  <div class="sister-silk-bg" aria-hidden="true"></div>
+  <div class="sister-glints ambient-anim" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage sister-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view sister-env-view">
+      <p class="sister-env-kicker" aria-hidden="true">ОСОБИСТИЙ ВИПУСК · {{year}}</p>
+      <button type="button" class="sister-wrap-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="sister-wrap" aria-hidden="true">
+          <span class="sister-wrap__body"></span>
+          <span class="sister-wrap__grid"></span>
+          <span class="sister-wrap__card"><span>{{year}}</span></span>
+          <span class="sister-wrap__flap"></span>
+          <span class="sister-wrap__band"></span>
+          <span class="sister-wrap__label">{{envelopeLabel}}</span>
+          <span class="sister-wrap__seal">
+            <span class="sister-wrap__pearl">
+              <span class="sister-wrap__mark">{{sealMark}}</span>
+            </span>
+          </span>
+        </span>
+        <span class="sister-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view sister-card-view" aria-labelledby="greeting-title">
+      <div class="sister-spread">
+        <header class="sister-masthead">
+          <div class="sister-masthead__top">
+            <span>СВЯТКОВЕ ПРИВІТАННЯ</span>
+            <svg class="sister-star-sm" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 1l1.9 6.6L18.5 10l-6.6 2.4L10 19l-1.9-6.6L1.5 10l6.6-2.4Z"/></svg>
+            <span>{{year}}</span>
+          </div>
+          <p class="sister-edition" aria-hidden="true">Особистий випуск</p>
+          <h1 id="greeting-title" class="sister-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+          <svg class="sister-ribbon-line" viewBox="0 0 560 30" fill="none" aria-hidden="true">
+            <path d="M8 15 C 120 4, 210 26, 280 15 C 350 4, 440 26, 552 15" stroke="#b66e72" stroke-opacity="0.55" stroke-width="1.2"/>
+            <path d="M280 6l1.8 6.8L288.6 15l-6.8 2.2L280 24l-1.8-6.8L271.4 15l6.8-2.2Z" fill="#d9b58d"/>
+          </svg>
+        </header>
+
+        <div class="sister-columns">
+          <div class="sister-editorial-col">
+            <div class="sister-body" data-greeting-body>
+{{paragraphsHtml}}
+            </div>
+            <footer class="sister-footer">
+              <p class="sister-closing" data-greeting-closing>{{closing}}</p>
+              <button type="button" class="close-card-btn sister-close-btn" data-close-card>Сховати в конверт</button>
+            </footer>
+          </div>
+
+          <aside class="sister-photo-col" aria-label="Портретне фото">
+            <figure class="photo-frame sister-crop-frame {{photoStateClass}}">
+              <span class="sister-crop sister-crop--tl" aria-hidden="true"></span>
+              <span class="sister-crop sister-crop--tr" aria-hidden="true"></span>
+              <span class="sister-crop sister-crop--bl" aria-hidden="true"></span>
+              <span class="sister-crop sister-crop--br" aria-hidden="true"></span>
+              <svg class="sister-photo-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1l2.4 8.2L22.5 12l-8.1 2.8L12 23l-2.4-8.2L1.5 12l8.1-2.8Z"/></svg>
+              <div class="sister-crop-frame__inner">
+                {{photoInnerHtml}}
+              </div>
+              <figcaption class="sister-crop-frame__cap" aria-hidden="true">Сяй, сестричко · {{year}}</figcaption>
+            </figure>
+          </aside>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

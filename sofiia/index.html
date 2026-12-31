@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f6f1e8">
+  <meta name="theme-color" content="#eadfd5">
   <title>Новорічна листівка для Софійки</title>
   <meta name="description" content="Особисте новорічне привітання для Софійки.">
   <meta property="og:type" content="website">
@@ -19,84 +19,67 @@
   <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap">
-  <link rel="stylesheet" href="../assets/css/tokens.css">
-  <link rel="stylesheet" href="../assets/css/envelope.css">
-  <link rel="stylesheet" href="../assets/css/card.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&amp;family=Lora:ital,wght@0,500;0,600;1,500&amp;family=Manrope:wght@400;500;600&amp;display=swap">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/themes/sofiia.css">
   <noscript>
     <style>
-      .envelope-view, .snow-toggle, .card__close-btn { display: none !important; }
+      .envelope-view, .ambient-toggle, .close-card-btn { display: none !important; }
       .card-view { display: block !important; opacity: 1 !important; transform: none !important; }
     </style>
   </noscript>
-</head>
-<body data-recipient="sofiia" data-snow="on">
-  <canvas class="snow-canvas" data-snow-canvas aria-hidden="true"></canvas>
-  
 
-  <button type="button" class="snow-toggle" data-snow-toggle>
-    <svg class="snow-toggle__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M12 2v20M4.93 7l14.14 10M19.07 7L4.93 17M9.5 4.5L12 7l2.5-2.5M9.5 19.5L12 17l2.5 2.5"/>
-    </svg>
-    <span data-snow-label>Вимкнути сніг</span>
+</head>
+<body class="theme-sofiia" data-recipient="sofiia" data-ambient="on">
+  <div class="sofiia-bokeh ambient-anim" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+<button type="button" class="ambient-toggle" data-ambient-toggle data-label-on="Вимкнути анімацію" data-label-off="Увімкнути анімацію">
+    <span class="ambient-toggle__dot" aria-hidden="true"></span>
+    <span data-ambient-label>Вимкнути анімацію</span>
   </button>
 
-  <main class="page-shell">
-    <section class="card-stage" data-card-stage data-state="closed" data-recipient="sofiia" data-fireworks="false">
-      <div class="envelope-view">
-        <p class="envelope-view__year" aria-hidden="true">2027</p>
-        <button type="button" class="envelope-btn" data-open-card aria-label="Відкрити листівку для Софійки">
-          <span class="envelope" aria-hidden="true">
-            <span class="envelope__shadow"></span>
-            <span class="envelope__back">
-              <span class="envelope__lining"></span>
-            </span>
-            <span class="envelope__letter">
-              <span class="envelope__letter-mark">2027</span>
-              <span class="envelope__letter-line"></span>
-            </span>
-            <span class="envelope__pocket">
-              <span class="envelope__side-left"></span>
-              <span class="envelope__side-right"></span>
-              <span class="envelope__bottom"></span>
-            </span>
-            <svg class="envelope__seams" viewBox="0 0 400 270" preserveAspectRatio="none" fill="none">
-              <path d="M0 0 L200 135 L400 0" stroke="#d9cebc" stroke-width="1.2"/>
-              <path d="M0 270 L200 130 L400 270" stroke="#d6cab6" stroke-width="1.2"/>
+  <main class="card-stage sofiia-stage" data-card-stage data-state="closed" data-open-duration="720" data-close-duration="280" data-fireworks="false">
+    <div class="envelope-view sofiia-env-view">
+      <p class="sofiia-env-kicker" aria-hidden="true">Затишна зима · 2027</p>
+      <button type="button" class="sofiia-pocket-btn" data-open-card aria-label="Відкрити листівку для Софійки">
+        <span class="sofiia-pocket" aria-hidden="true">
+          <span class="sofiia-pocket__body"></span>
+          <span class="sofiia-pocket__stitch"></span>
+          <span class="sofiia-pocket__sheet"><span>2027</span></span>
+          <span class="sofiia-pocket__front"></span>
+          <span class="sofiia-pocket__flap"></span>
+          <span class="sofiia-pocket__label">для Софійки</span>
+          <span class="sofiia-pocket__stamp">
+            <svg viewBox="0 0 28 32" fill="none">
+              <path d="M14 3c2 3 3 5 0 7-3-2-2-4 0-7Z" fill="#fffcf7"/>
+              <rect x="10" y="12" width="8" height="14" rx="2" fill="#fffcf7" fill-opacity="0.92"/>
+              <path d="M7 27h14" stroke="#fffcf7" stroke-width="1.6" stroke-linecap="round"/>
             </svg>
-            <span class="envelope__address">
-              <span class="envelope__label">для Софійки</span>
-            </span>
-            <span class="envelope__flap-wrap">
-              <span class="envelope__flap-front">
-                <svg class="envelope__flap-edge" viewBox="0 0 400 160" preserveAspectRatio="none" fill="none">
-                  <path d="M0 0 L200 153 L400 0" stroke="#d8cdba" stroke-width="1.4"/>
-                </svg>
-              </span>
-              <span class="envelope__flap-back"></span>
-            </span>
-            <span class="envelope__seal">
-              <span class="envelope__seal-mark">С</span>
-            </span>
           </span>
-          <span class="envelope__invite">Натисніть, щоб відкрити листівку</span>
-        </button>
+        </span>
+        <span class="sofiia-invite">Натисніть, щоб відкрити листівку</span>
+      </button>
+    </div>
+
+    <article class="card-view sofiia-card-view" aria-labelledby="greeting-title">
+      <div class="sofiia-garland" aria-hidden="true">
+        <svg viewBox="0 0 680 68" fill="none" preserveAspectRatio="none">
+          <path d="M0 10 Q 170 64 340 24 T 680 12" stroke="#8a7264" stroke-width="1.4" stroke-opacity="0.55"/>
+        </svg>
+        <div class="sofiia-bulbs ambient-anim">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
       </div>
 
-      <article class="card-view" aria-labelledby="greeting-title">
-        <div class="card">
-          <header class="card__header">
-            <svg class="card__ornament" viewBox="0 0 240 28" fill="none" aria-hidden="true">
-              <path d="M12 14h84M144 14h84" stroke="currentColor" stroke-opacity="0.45" stroke-width="1"/>
-              <path d="M120 3l2.2 8.8L131 14l-8.8 2.2L120 25l-2.2-8.8L109 14l8.8-2.2Z" fill="currentColor"/>
-              <circle cx="100" cy="14" r="1.6" fill="currentColor" fill-opacity="0.6"/>
-              <circle cx="140" cy="14" r="1.6" fill="currentColor" fill-opacity="0.6"/>
-            </svg>
-            <p class="card__year">2027</p>
-            <h1 id="greeting-title" class="card__title" tabindex="-1">вітаю з Новим роком!</h1>
+      <div class="sofiia-desk">
+        <div class="sofiia-diary">
+          <header class="sofiia-header">
+            <p class="sofiia-date">Теплий вечір · 2027</p>
+            <h1 id="greeting-title" class="sofiia-title" data-greeting-title tabindex="-1">вітаю з Новим роком!</h1>
           </header>
 
-          <div class="card__body">
+          <div class="sofiia-body" data-greeting-body>
             <p>пропущу ось цю базу в стилі “щастя”, “здоровʼя” і тд.</p>
             <p>бажаю тобі продовжувати рухатись, рости в тому напрямку, в якому тобі буде цікаво і не забувати працювати над собою, в тебе це дуже файно виходить, яскравий доказ акне, яке тебе дуже швидко покинуло і ти стала ще красивішою)</p>
             <p>бажаю тобі добитися всього того, чого ти хотіла. бажаю нарешті побороти оцю внутрішню тривогу, страх першого кроку і діалогу, менше думати і більше робити. бажаю стати більш впевненішою в собі.</p>
@@ -104,26 +87,42 @@
             <p>і наостанок хотілося б побажати побільше файних і яскравих моментів в новому році, нехай він запамʼятається як найкращий, або хоча б не гірший за попередній ахаха побільше фоточок/відео, грошей і файних шмоток ахахах</p>
           </div>
 
-          <figure class="photo-frame photo-frame--placeholder">
-  <div class="photo-placeholder" role="img" aria-label="Місце для особистого фото — для Софійки" style="--photo-aspect: 4 / 5">
-    <span class="photo-placeholder__initial" aria-hidden="true">С</span>
-    <svg class="photo-placeholder__motif" viewBox="0 0 80 20" fill="none" aria-hidden="true"><path d="M4 10h24M52 10h24" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/><path d="M40 2l1.6 6.4L48 10l-6.4 1.6L40 18l-1.6-6.4L32 10l6.4-1.6Z" fill="currentColor"/><circle cx="29" cy="10" r="1.2" fill="currentColor" fill-opacity="0.6"/><circle cx="51" cy="10" r="1.2" fill="currentColor" fill-opacity="0.6"/></svg>
-    <span class="photo-placeholder__caption">Місце для особистого фото</span>
-  </div>
-</figure>
-
-          <footer class="card__closing-wrap">
-            <div class="card__divider" aria-hidden="true">
-              <span class="card__divider-gem"></span>
+          <div class="sofiia-bottom-grid">
+            <div class="sofiia-vignette" aria-hidden="true">
+              <img
+                src="../assets/images/decorations/sofiia/hygge-candle-mug.webp"
+                alt=""
+                width="466"
+                height="457"
+                loading="lazy"
+                decoding="async"
+              >
             </div>
-            <p class="card__closing">з новим роком, любімка Софійка!</p>
-            <button type="button" class="card__close-btn" data-close-card>Сховати в конверт</button>
+
+            <figure class="photo-frame sofiia-snapshot photo-frame--placeholder">
+              <span class="sofiia-washi sofiia-washi--tl" aria-hidden="true"></span>
+              <span class="sofiia-washi sofiia-washi--br" aria-hidden="true"></span>
+              <span class="sofiia-trophy-sticker" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 1.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.1l5-.7Z" fill="currentColor"/></svg>
+                <b>100K</b>
+              </span>
+              <div class="sofiia-snapshot__window">
+                <div class="photo-placeholder" role="img" aria-label="Місце для особистого фото — для Софійки" style="--photo-aspect: 4 / 5"><span class="photo-placeholder__initial" aria-hidden="true">С</span><span class="photo-placeholder__mark" aria-hidden="true"></span><span class="photo-placeholder__caption">Місце для особистого фото</span></div>
+              </div>
+              <figcaption class="sofiia-snapshot__cap" aria-hidden="true">найтепліші спогади</figcaption>
+            </figure>
+          </div>
+
+          <footer class="sofiia-footer">
+            <div class="sofiia-rule" aria-hidden="true"></div>
+            <p class="sofiia-closing" data-greeting-closing>з новим роком, любімка Софійка!</p>
+            <button type="button" class="close-card-btn sofiia-close-btn" data-close-card>Скласти в конверт</button>
           </footer>
         </div>
-      </article>
-    </section>
+      </div>
+    </article>
   </main>
 
-  <script src="../assets/js/card.js" defer></script>
+  <script src="../assets/js/core.js" defer></script>
 </body>
 </html>

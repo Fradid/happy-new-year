@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-sofiia" data-recipient="sofiia" data-ambient="on">
+  <div class="sofiia-bokeh ambient-anim" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage sofiia-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view sofiia-env-view">
+      <p class="sofiia-env-kicker" aria-hidden="true">Затишна зима · {{year}}</p>
+      <button type="button" class="sofiia-pocket-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="sofiia-pocket" aria-hidden="true">
+          <span class="sofiia-pocket__body"></span>
+          <span class="sofiia-pocket__stitch"></span>
+          <span class="sofiia-pocket__sheet"><span>{{year}}</span></span>
+          <span class="sofiia-pocket__front"></span>
+          <span class="sofiia-pocket__flap"></span>
+          <span class="sofiia-pocket__label">{{envelopeLabel}}</span>
+          <span class="sofiia-pocket__stamp">
+            <svg viewBox="0 0 28 32" fill="none">
+              <path d="M14 3c2 3 3 5 0 7-3-2-2-4 0-7Z" fill="#fffcf7"/>
+              <rect x="10" y="12" width="8" height="14" rx="2" fill="#fffcf7" fill-opacity="0.92"/>
+              <path d="M7 27h14" stroke="#fffcf7" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </span>
+        </span>
+        <span class="sofiia-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view sofiia-card-view" aria-labelledby="greeting-title">
+      <div class="sofiia-garland" aria-hidden="true">
+        <svg viewBox="0 0 680 68" fill="none" preserveAspectRatio="none">
+          <path d="M0 10 Q 170 64 340 24 T 680 12" stroke="#8a7264" stroke-width="1.4" stroke-opacity="0.55"/>
+        </svg>
+        <div class="sofiia-bulbs ambient-anim">
+          <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="sofiia-desk">
+        <div class="sofiia-diary">
+          <header class="sofiia-header">
+            <p class="sofiia-date">Теплий вечір · {{year}}</p>
+            <h1 id="greeting-title" class="sofiia-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+          </header>
+
+          <div class="sofiia-body" data-greeting-body>
+{{paragraphsHtml}}
+          </div>
+
+          <div class="sofiia-bottom-grid">
+            <div class="sofiia-vignette" aria-hidden="true">
+              <img
+                src="{{prefix}}assets/images/decorations/sofiia/hygge-candle-mug.webp"
+                alt=""
+                width="466"
+                height="457"
+                loading="lazy"
+                decoding="async"
+              >
+            </div>
+
+            <figure class="photo-frame sofiia-snapshot {{photoStateClass}}">
+              <span class="sofiia-washi sofiia-washi--tl" aria-hidden="true"></span>
+              <span class="sofiia-washi sofiia-washi--br" aria-hidden="true"></span>
+              <span class="sofiia-trophy-sticker" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none"><path d="M10 1.8l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 7.1l5-.7Z" fill="currentColor"/></svg>
+                <b>100K</b>
+              </span>
+              <div class="sofiia-snapshot__window">
+                {{photoInnerHtml}}
+              </div>
+              <figcaption class="sofiia-snapshot__cap" aria-hidden="true">найтепліші спогади</figcaption>
+            </figure>
+          </div>
+
+          <footer class="sofiia-footer">
+            <div class="sofiia-rule" aria-hidden="true"></div>
+            <p class="sofiia-closing" data-greeting-closing>{{closing}}</p>
+            <button type="button" class="close-card-btn sofiia-close-btn" data-close-card>Скласти в конверт</button>
+          </footer>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

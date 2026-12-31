@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import html
 import json
-import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -14,18 +13,13 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "recipients.json"
 ARCHIVE_DIR = ROOT / "archive"
-CARD_TEMPLATE_PATH = ROOT / "templates" / "card.html"
-INDEX_TEMPLATE_PATH = ROOT / "templates" / "index.html"
+TEMPLATES_DIR = ROOT / "templates"
+PARTIALS_DIR = TEMPLATES_DIR / "partials"
+INDEX_TEMPLATE_PATH = TEMPLATES_DIR / "index.html"
+HEAD_META_PATH = PARTIALS_DIR / "head_meta.html"
+AMBIENT_TOGGLE_PATH = PARTIALS_DIR / "ambient_toggle.html"
 
-PINE_MOTIF_SVG = (
-    '<svg class="photo-placeholder__motif" viewBox="0 0 80 20" fill="none" '
-    'aria-hidden="true">'
-    '<path d="M4 10h24M52 10h24" stroke="currentColor" stroke-width="1" stroke-opacity="0.7"/>'
-    '<path d="M40 2l1.6 6.4L48 10l-6.4 1.6L40 18l-1.6-6.4L32 10l6.4-1.6Z" fill="currentColor"/>'
-    '<circle cx="29" cy="10" r="1.2" fill="currentColor" fill-opacity="0.6"/>'
-    '<circle cx="51" cy="10" r="1.2" fill="currentColor" fill-opacity="0.6"/>'
-    '</svg>'
-)
+MAX_DECOR_BUDGET_KB = 180
 
 
 class ArchiveExtractor(HTMLParser):
@@ -78,6 +72,7 @@ class GeneratedPageParser(HTMLParser):
         self.links: list[dict[str, str]] = []
         self.scripts: list[dict[str, str]] = []
         self.imgs: list[dict[str, str]] = []
+        self.placeholder_count = 0
         self.h1: str | None = None
         self.in_h1 = False
         self.h1_buf: list[str] = []
@@ -105,16 +100,19 @@ class GeneratedPageParser(HTMLParser):
         elif tag == "h1":
             self.in_h1 = True
             self.h1_buf = []
-        elif tag == "div":
+        elif "photo-placeholder" in classes:
+            self.placeholder_count += 1
+
+        if tag in ("div", "section"):
             if self.body_depth > 0:
                 self.body_depth += 1
-            elif "card__body" in classes:
+            elif "data-greeting-body" in d or "card__body" in classes:
                 self.body_depth = 1
         elif tag == "p":
             if self.body_depth == 1:
                 self.in_body_p = True
                 self.p_buf = []
-            elif "card__closing" in classes:
+            elif "data-greeting-closing" in d or "card__closing" in classes:
                 self.in_closing_p = True
                 self.p_buf = []
 
@@ -140,7 +138,7 @@ class GeneratedPageParser(HTMLParser):
             elif self.in_closing_p:
                 self.closing_text = "".join(self.p_buf)
                 self.in_closing_p = False
-        elif tag == "div" and self.body_depth > 0:
+        elif tag in ("div", "section") and self.body_depth > 0:
             self.body_depth -= 1
 
 
@@ -162,7 +160,7 @@ def og_image_url(site_url: str, prefix: str) -> str:
     return f"{prefix}assets/images/og-cover.png"
 
 
-def build_photo_html(recipient: dict[str, Any], prefix: str) -> str:
+def build_photo_inner_html(recipient: dict[str, Any], prefix: str) -> tuple[str, bool]:
     photo = recipient["photo"]
     src_rel = photo["src"]
     photo_path = ROOT / src_rel
@@ -172,109 +170,147 @@ def build_photo_html(recipient: dict[str, Any], prefix: str) -> str:
 
     if photo_path.is_file():
         return (
-            '<figure class="photo-frame">\n'
-            f'  <img class="photo-frame__img" src="{esc(prefix + src_rel)}" '
+            f'<img class="photo-frame__img" src="{esc(prefix + src_rel)}" '
             f'alt="{esc(photo["alt"])}" loading="lazy" decoding="async" '
-            f'style="{style_attr}">\n'
-            "</figure>"
+            f'style="{style_attr}">',
+            True,
         )
 
     label = f"Місце для особистого фото — {recipient['envelopeLabel']}"
     return (
-        '<figure class="photo-frame photo-frame--placeholder">\n'
-        f'  <div class="photo-placeholder" role="img" aria-label="{esc(label)}" '
-        f'style="--photo-aspect: {aspect}">\n'
-        f'    <span class="photo-placeholder__initial" aria-hidden="true">{esc(recipient["sealMark"])}</span>\n'
-        f"    {PINE_MOTIF_SVG}\n"
-        '    <span class="photo-placeholder__caption">Місце для особистого фото</span>\n'
-        "  </div>\n"
-        "</figure>"
+        f'<div class="photo-placeholder" role="img" aria-label="{esc(label)}" '
+        f'style="--photo-aspect: {aspect}">'
+        f'<span class="photo-placeholder__initial" aria-hidden="true">{esc(recipient["sealMark"])}</span>'
+        '<span class="photo-placeholder__mark" aria-hidden="true"></span>'
+        '<span class="photo-placeholder__caption">Місце для особистого фото</span>'
+        "</div>",
+        False,
     )
+
+
+def build_photo_figure_html(recipient: dict[str, Any], prefix: str) -> tuple[str, bool]:
+    inner, has_photo = build_photo_inner_html(recipient, prefix)
+    cls = "photo-frame" if has_photo else "photo-frame photo-frame--placeholder"
+    return f'<figure class="{cls}">\n  {inner}\n</figure>', has_photo
 
 
 def build_all() -> None:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
     year = str(data["year"])
     site_url = str(data.get("siteUrl", ""))
-    recipients = data["recipients"]
+    recipients: list[dict[str, Any]] = data["recipients"]
 
-    card_tpl = CARD_TEMPLATE_PATH.read_text(encoding="utf-8")
     index_tpl = INDEX_TEMPLATE_PATH.read_text(encoding="utf-8")
+    head_meta_tpl = HEAD_META_PATH.read_text(encoding="utf-8")
+    ambient_toggle_html = AMBIENT_TOGGLE_PATH.read_text(encoding="utf-8").strip()
 
     index_html = render_template(
         index_tpl,
         {
-            "prefix": "./",
             "year": esc(year),
+            "prefix": "./",
             "ogImageUrl": esc(og_image_url(site_url, "./")),
         },
     )
     (ROOT / "index.html").write_text(index_html, encoding="utf-8")
 
-    built_photos = 0
-    placeholders = 0
+    photo_count = 0
+    placeholder_count = 0
 
     for rec in recipients:
         slug = rec["slug"]
-        photo_exists = (ROOT / rec["photo"]["src"]).is_file()
-        if photo_exists:
-            built_photos += 1
-        else:
-            placeholders += 1
+        theme = rec["theme"]
+        theme_tpl_path = TEMPLATES_DIR / theme["template"]
+        if not theme_tpl_path.is_file():
+            raise FileNotFoundError(f"Missing theme template for {slug}: {theme_tpl_path}")
+        card_tpl = theme_tpl_path.read_text(encoding="utf-8")
 
-        paragraphs_html = "\n            ".join(
-            f"<p>{esc(p)}</p>" for p in rec["paragraphs"]
-        )
-        fw_canvas = (
+        paragraphs_html = "\n".join(f"            <p>{esc(p)}</p>" for p in rec["paragraphs"])
+        has_fw = bool(theme.get("fireworks", rec.get("fireworks", False)))
+        fw_canvas_html = (
             '<canvas class="fireworks-canvas" data-fireworks-canvas aria-hidden="true"></canvas>'
-            if rec.get("fireworks")
+            if has_fw
             else ""
         )
 
-        for out_path, prefix in (
-            (ROOT / f"{slug}.html", "./"),
-            (ROOT / slug / "index.html", "../"),
+        rec_has_photo = False
+        for prefix, out_path in (
+            ("./", ROOT / f"{slug}.html"),
+            ("../", ROOT / slug / "index.html"),
         ):
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            rendered = render_template(
-                card_tpl,
+            photo_inner_html, has_photo = build_photo_inner_html(rec, prefix)
+            photo_figure_html, _ = build_photo_figure_html(rec, prefix)
+            rec_has_photo = has_photo
+
+            head_meta_html = render_template(
+                head_meta_tpl,
                 {
+                    "year": esc(year),
                     "prefix": prefix,
-                    "slug": esc(slug),
-                    "accent": esc(rec["accent"]),
-                    "fireworks": "true" if rec.get("fireworks") else "false",
+                    "colorScheme": esc(theme.get("colorScheme", "light")),
+                    "themeColor": esc(theme.get("themeColor", "#f6f1e8")),
                     "pageTitle": esc(rec["pageTitle"]),
                     "metaDescription": esc(rec["metaDescription"]),
                     "ogImageUrl": esc(og_image_url(site_url, prefix)),
-                    "year": esc(year),
-                    "recipientName": esc(rec["recipientName"]),
-                    "envelopeLabel": esc(rec["envelopeLabel"]),
-                    "inviteText": esc(rec["inviteText"]),
-                    "sealMark": esc(rec["sealMark"]),
-                    "heading": esc(rec["heading"]),
-                    "paragraphsHtml": paragraphs_html,
-                    "photoHtml": build_photo_html(rec, prefix),
-                    "closing": esc(rec["closing"]),
-                    "fireworksCanvasHtml": fw_canvas,
+                    "googleFontsUrl": esc(
+                        theme.get(
+                            "googleFontsUrl",
+                            "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap",
+                        )
+                    ),
+                    "themeStylesheet": esc(theme.get("stylesheet", "")),
                 },
             )
+
+            mapping = {
+                "year": esc(year),
+                "prefix": prefix,
+                "slug": esc(slug),
+                "accent": esc(rec["accent"]),
+                "sealMark": esc(rec["sealMark"]),
+                "recipientName": esc(rec["recipientName"]),
+                "envelopeLabel": esc(rec["envelopeLabel"]),
+                "inviteText": esc(rec["inviteText"]),
+                "pageTitle": esc(rec["pageTitle"]),
+                "metaDescription": esc(rec["metaDescription"]),
+                "ogImageUrl": esc(og_image_url(site_url, prefix)),
+                "fireworks": "true" if has_fw else "false",
+                "fireworksCanvasHtml": fw_canvas_html,
+                "openDuration": str(theme.get("openDuration", 720)),
+                "closeDuration": str(theme.get("closeDuration", 280)),
+                "ambientToggleHtml": ambient_toggle_html if theme.get("hasAmbient", True) else "",
+                "headMeta": head_meta_html,
+                "heading": esc(rec["heading"]),
+                "paragraphsHtml": paragraphs_html,
+                "closing": esc(rec["closing"]),
+                "photoInnerHtml": photo_inner_html,
+                "photoHtml": photo_figure_html,
+                "photoStateClass": "photo-frame--filled" if has_photo else "photo-frame--placeholder",
+            }
+            rendered = render_template(card_tpl, mapping)
             out_path.write_text(rendered, encoding="utf-8")
 
-    total_pages = 1 + len(recipients) * 2
+        if rec_has_photo:
+            photo_count += 1
+        else:
+            placeholder_count += 1
+
     print(
-        f"Built {total_pages} HTML files "
-        f"({len(recipients)} recipients, {built_photos} photos, {placeholders} placeholders)."
+        f"Built {1 + len(recipients) * 2} HTML files "
+        f"({len(recipients)} Phase 2 themes; "
+        f"{photo_count} photos, {placeholder_count} placeholders)."
     )
 
 
 def verify_all() -> int:
     data = json.loads(DATA_PATH.read_text(encoding="utf-8"))
-    site_url = str(data.get("siteUrl", "")).strip().rstrip("/")
-    recipients = data["recipients"]
+    site_url = str(data.get("siteUrl", "")).strip()
+    recipients: list[dict[str, Any]] = data["recipients"]
     errors: list[str] = []
 
     def check_local_ref(page_path: Path, ref: str, kind: str) -> None:
-        if not ref or ref.startswith(("http://", "https://", "data:", "#")):
+        if not ref or ref.startswith(("http://", "https://", "data:", "#", "mailto:")):
             return
         if ref.startswith("/"):
             errors.append(f"{page_path.relative_to(ROOT)}: root-relative {kind} ref {ref!r}")
@@ -289,9 +325,9 @@ def verify_all() -> int:
         expected_files.append(ROOT / f"{slug}.html")
         expected_files.append(ROOT / slug / "index.html")
 
-    missing = [p for p in expected_files if not p.is_file()]
-    for p in missing:
-        errors.append(f"Missing generated file: {p.relative_to(ROOT)}")
+    for p in expected_files:
+        if not p.is_file():
+            errors.append(f"Missing generated file: {p.relative_to(ROOT)}")
 
     distinct_titles: dict[str, set[str]] = {}
     all_body_paragraphs = [p for rec in recipients for p in rec["paragraphs"]]
@@ -321,6 +357,8 @@ def verify_all() -> int:
             errors.append(f"{rel}: contains hardcoded /happy-new-year/ path")
         if re.search(r'(?:href|src|content)="/assets/', raw):
             errors.append(f"{rel}: contains root-relative /assets/ path")
+        if re.search(r"\{\{[a-zA-Z0-9_]+\}\}", raw):
+            errors.append(f"{rel}: contains unresolved template placeholder")
 
         parsed = GeneratedPageParser()
         parsed.feed(raw)
@@ -333,8 +371,7 @@ def verify_all() -> int:
         meta_names = {m.get("name", ""): m.get("content", "") for m in parsed.metas if m.get("name")}
         meta_props = {m.get("property", ""): m.get("content", "") for m in parsed.metas if m.get("property")}
 
-        desc = meta_names.get("description", "").strip()
-        if not desc:
+        if not meta_names.get("description", "").strip():
             errors.append(f"{rel}: missing or empty meta description")
         if meta_names.get("twitter:card") != "summary_large_image":
             errors.append(f"{rel}: missing twitter:card=summary_large_image")
@@ -378,50 +415,74 @@ def verify_all() -> int:
     for rec in recipients:
         for needle in (rec["recipientName"], rec["envelopeLabel"], f'{rec["slug"]}.html', f'{rec["slug"]}/'):
             if needle in index_raw:
-                errors.append(f"index.html: leaked recipient info {needle!r}")
+                errors.append(f"index.html leaks recipient info: {needle!r}")
 
     verbatim_ok = 0
     for rec in recipients:
         slug = rec["slug"]
-        src_file = ARCHIVE_DIR / rec["sourceFile"]
-        if not src_file.is_file():
-            errors.append(f"Missing archive file: {src_file.relative_to(ROOT)}")
+        src_name = rec.get("sourceFile")
+        if not src_name:
             continue
-        arch = ArchiveExtractor()
-        arch.feed(src_file.read_text(encoding="utf-8"))
-        if len(arch.headings) != 1 or len(arch.closings) != 1:
-            errors.append(f"Archive {rec['sourceFile']}: unexpected h1/closing count")
+        arch_path = ARCHIVE_DIR / src_name
+        if not arch_path.is_file():
+            errors.append(f"{slug}: missing archive source {src_name!r}")
             continue
 
-        orig_h1 = arch.headings[0]
-        orig_ps = arch.paragraphs
-        orig_big = arch.closings[0]
+        arch_parser = ArchiveExtractor()
+        arch_parser.feed(arch_path.read_text(encoding="utf-8"))
+        if len(arch_parser.headings) != 1 or len(arch_parser.closings) != 1:
+            errors.append(f"{slug}: unexpected archive structure in {src_name!r}")
+            continue
 
-        if rec["heading"] != orig_h1:
+        exp_h = arch_parser.headings[0]
+        exp_ps = arch_parser.paragraphs
+        exp_c = arch_parser.closings[0]
+
+        if rec["heading"] != exp_h:
             errors.append(f"data/recipients.json [{slug}]: heading mismatch vs archive")
-        if rec["paragraphs"] != orig_ps:
+        if rec["paragraphs"] != exp_ps:
             errors.append(f"data/recipients.json [{slug}]: paragraphs mismatch vs archive")
-        if rec["closing"] != orig_big:
+        if rec["closing"] != exp_c:
             errors.append(f"data/recipients.json [{slug}]: closing mismatch vs archive")
 
-        for gen_path in (ROOT / f"{slug}.html", ROOT / slug / "index.html"):
-            if not gen_path.is_file():
+        for out_path in (ROOT / f"{slug}.html", ROOT / slug / "index.html"):
+            if not out_path.is_file():
                 continue
             gp = GeneratedPageParser()
-            gp.feed(gen_path.read_text(encoding="utf-8"))
-            rel = gen_path.relative_to(ROOT)
-            if gp.h1 != orig_h1:
-                errors.append(f"{rel}: heading mismatch vs archive ({gp.h1!r} != {orig_h1!r})")
-            if gp.body_paragraphs != orig_ps:
-                errors.append(f"{rel}: body paragraphs mismatch vs archive")
-            if gp.closing_text != orig_big:
-                errors.append(f"{rel}: closing mismatch vs archive ({gp.closing_text!r} != {orig_big!r})")
-            if (
-                gp.h1 == orig_h1
-                and gp.body_paragraphs == orig_ps
-                and gp.closing_text == orig_big
-            ):
+            gp.feed(out_path.read_text(encoding="utf-8"))
+            rel = out_path.relative_to(ROOT)
+            if gp.h1 != exp_h:
+                errors.append(f"{rel}: heading mismatch\n  got: {gp.h1!r}\n  exp: {exp_h!r}")
+            elif gp.body_paragraphs != exp_ps:
+                errors.append(
+                    f"{rel}: paragraphs mismatch\n  got: {gp.body_paragraphs!r}\n  exp: {exp_ps!r}"
+                )
+            elif gp.closing_text != exp_c:
+                errors.append(
+                    f"{rel}: closing mismatch\n  got: {gp.closing_text!r}\n  exp: {exp_c!r}"
+                )
+            else:
                 verbatim_ok += 1
+
+            has_real_photo = (ROOT / rec["photo"]["src"]).is_file()
+            if has_real_photo:
+                if gp.placeholder_count != 0:
+                    errors.append(f"{rel}: real photo exists but placeholder still rendered")
+            else:
+                if gp.placeholder_count != 1:
+                    errors.append(f"{rel}: expected exactly 1 photo placeholder, got {gp.placeholder_count}")
+
+        decor_bytes = 0
+        for d_rel in rec.get("theme", {}).get("decorations", []):
+            d_path = ROOT / d_rel
+            if not d_path.is_file():
+                errors.append(f"{slug}: missing decorative asset {d_rel!r}")
+            else:
+                decor_bytes += d_path.stat().st_size
+        if decor_bytes > MAX_DECOR_BUDGET_KB * 1024:
+            errors.append(
+                f"{slug}: decorative raster payload {decor_bytes / 1024:.1f} KB exceeds {MAX_DECOR_BUDGET_KB} KB budget"
+            )
 
     if errors:
         print(f"VERIFICATION FAILED ({len(errors)} issue(s)):", file=sys.stderr)
@@ -433,16 +494,15 @@ def verify_all() -> int:
         f"VERIFY OK: {len(expected_files)} HTML files checked, "
         f"{len(distinct_titles)} distinct titles (index + {len(recipients)} recipients), "
         f"{verbatim_ok}/{len(recipients) * 2} card outputs match archive verbatim, "
-        "all local refs resolve, zero leaks or legacy markup."
+        f"1 placeholder/photo per card, all local refs & decor budgets OK."
     )
     return 0
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build and verify New Year greeting cards.")
-    parser.add_argument("--verify", action="store_true", help="Verify generated HTML against archive and constraints.")
+    parser = argparse.ArgumentParser(description="Build and verify happy-new-year static site.")
+    parser.add_argument("--verify", action="store_true", help="Verify generated HTML outputs.")
     args = parser.parse_args()
-
     if args.verify:
         return verify_all()
     build_all()

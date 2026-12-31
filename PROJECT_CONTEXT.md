@@ -10,66 +10,70 @@ Complete handoff context for continuing `happy-new-year` Phase 2 without repeati
 - **Language rules:** All user-facing content (greetings, titles, buttons, labels, placeholders, metadata, landing page) must stay in **Ukrainian**. Code, identifiers, filenames, and technical docs use **English**.
 - **Audience & experience:** Primarily opened on mobile phones through messaging apps (Telegram, Viber, WhatsApp, iMessage), plus tablets and desktops. Direct per-recipient links are private; the root landing page must not expose recipient names or link to individual cards.
 - **Hosting platform:** GitHub Pages project subpath hosting (`/happy-new-year/`). Remote repository: `https://github.com/Fradid/happy-new-year.git` (branch `main`). Verified live URL: `https://fradid.github.io/happy-new-year/`. Every generated page must work cleanly under `/happy-new-year/` without hardcoded root-relative paths (`/assets/...`).
-- **Current stack:** Pure HTML5, CSS3, and vanilla JavaScript (zero npm packages, zero runtime frameworks) plus a Python 3 stdlib generator (`scripts/build.py`; Pillow is used only for generating `assets/images/og-cover.png`).
+- **Current stack:** Pure HTML5, CSS3, and vanilla JavaScript (zero npm packages, zero runtime frameworks) plus a Python 3 stdlib generator (`scripts/build.py`; Pillow has native WebP support and is used for `assets/images/og-cover.png` and optimizing Phase 2 decorative assets).
 - **Design evolution:**
-  - **Phase 1 (implemented):** Unified Cozy Modern design system (warm ivory `#f6f1e8`, deep forest green `#234236`, burgundy `#6e2c34`, `Cormorant Garamond` + `Manrope`), subtle per-recipient accent tints, accessible 3D envelope, static generator, dual URLs, OG metadata, and placeholders.
-  - **Phase 2 (planned, NOT implemented yet):** Redesign every recipient's page into its own distinct visual world (layout, background, palette, typography, envelope, photo frame, decorative art, motion). See Section 4 and `phase2_concepts.md`.
+  - **Phase 1 (implemented, commit `3aad8b7`):** Unified Cozy Modern design system (warm ivory `#f6f1e8`, deep forest green `#234236`, burgundy `#6e2c34`, `Cormorant Garamond` + `Manrope`), subtle per-recipient accent tints, accessible 3D envelope, static generator, dual URLs, OG metadata, and placeholders.
+  - **Phase 2 (implemented & verified locally, uncommitted):** All 8 recipient cards rebuilt as genuinely distinct visual worlds using the **Hybrid illustration approach** (7 optimized local WebP decorative illustrations + custom inline SVG/CSS, typography, layouts, envelopes, and photo frames). Phase 1 legacy files removed after confirming zero dependencies. See Section 4, `phase2_concepts.md`, and `README.md`.
 
 ---
 
 ## 2. Current Project Status
 
-### Implemented and tested (Phase 1 baseline, commit `3aad8b7`)
-- Untouched original 8 HTML files archived in `archive/` (SHA-256 verified identical before and after move).
-- Single source of truth created at `data/recipients.json` with verbatim Ukrainian texts extracted programmatically from `archive/*.html`.
-- Shared Phase 1 design system built (`assets/css/tokens.css`, `assets/css/envelope.css`, `assets/css/card.css`, `assets/js/card.js`).
-- Static generator and verifier built at `scripts/build.py` (auto-detects `assets/images/<slug>/portrait.webp` and switches from placeholder markup to `<img>`).
-- All 17 static HTML pages generated: `index.html`, 8 `<slug>.html` files (`./` prefix), and 8 `<slug>/index.html` files (`../` prefix).
-- Privacy-safe `index.html` created (zero recipient names or links).
-- `assets/images/favicon.svg` and `assets/images/og-cover.png` (1200×630, rendered via Pillow with macOS `PTSerif.ttc` + `Avenir Next.ttc`, verified Cyrillic with no tofu boxes).
-- Empty portrait target folders created with `.gitkeep`: `assets/images/<slug>/.gitkeep` for all 8 slugs.
-- `README.md` written covering structure, photo replacement, adding/editing recipients, local subpath testing, `siteUrl`, and GitHub Pages deployment.
-- **What was actually tested:**
-  - `python3 scripts/build.py && python3 scripts/build.py --verify` passed (exit `0`: 17 HTML files, 9 distinct titles, 16/16 card outputs match `archive/` verbatim, all local refs resolve, zero leaks or legacy markup).
-  - Local HTTP server test under `http://127.0.0.1:8765/happy-new-year/` returned `200` for all 17 routes and all 6 unique local assets (`0` errors).
-  - Headless Chrome (CDP) checks passed (`11/11`, `0` console errors, `0` failed local requests): privacy check on `index.html`, snow toggle (`Вимкнути сніг` ↔ `Увімкнути сніг`), `nika/` open/close/Escape state transitions & focus handoff (`#greeting-title` on open, `[data-open-card]` on close), `father.html` fireworks canvas, `prefers-reduced-motion: reduce`, and zero horizontal overflow at `320×640`, `390×844`, `768×1024`, and `1440×900`.
-  - Temporary stub photo test confirmed `build.py` switches both `nika.html` and `nika/index.html` from `.photo-placeholder` to `<img>` and passes `--verify`, then removed and rebuilt cleanly.
+### Implemented and tested (Phase 2 complete locally, uncommitted on top of `98f7740`)
+- Untouched original 8 HTML files remain in `archive/` (SHA-256 verified identical; never modified).
+- Single source of truth `data/recipients.json` holds verbatim Ukrainian greeting texts, `siteUrl: "https://fradid.github.io/happy-new-year"`, `photo` settings, and per-recipient `theme` metadata (`template`, `stylesheet`, `colorScheme`, `themeColor`, `googleFontsUrl`, `openDuration`, `closeDuration`, `hasAmbient`, `fireworks`, `decorations[]`).
+- Modular Phase 2 architecture implemented: `assets/css/base.css`, `assets/css/landing.css`, `assets/js/core.js`, `templates/partials/{head_meta,ambient_toggle}.html`, `templates/themes/<slug>.html` (×8), `assets/css/themes/<slug>.css` (×8), and `scripts/optimize_assets.py`.
+- **7 optimized local decorative WebP assets** in `assets/images/decorations/` (`304.9 KB` total; 5 watercolor cutouts converted to transparent RGBA WebPs with `numpy` flood-fill masking so no paper box edges appear):
+  - `nika/sleeping-cat.webp` (`265×151`, `10.5 KB` RGBA) — paired with a custom inline SVG terracotta teapot & steaming cup (original AI `teapot-cup` generation hit a 429 quota error and was cleanly substituted with inline vector art + CSS steam).
+  - `mother/montenegro-peaks.webp` (`1344×756`, `124.3 KB`) & `mother/alpine-blossom.webp` (`182×252`, `11.9 KB` RGBA).
+  - `yulia/highland-vignette.webp` (`498×361`, `55.7 KB` RGBA) & `yulia/meadow-clover.webp` (`143×198`, `7.6 KB` RGBA).
+  - `sofiia/hygge-candle-mug.webp` (`466×457`, `59.2 KB` RGBA).
+  - `padliuntii/alpine-car-spot.webp` (`720×405`, `35.7 KB`).
+- **Phase 1 legacy cleanup complete:** Confirmed zero references across all 17 generated HTML files, removed `LEGACY_CARD_TEMPLATE_PATH` fallback from `scripts/build.py`, and deleted `assets/css/tokens.css`, `assets/css/envelope.css`, `assets/css/card.css`, `assets/js/card.js`, and `templates/card.html`.
+- **What was tested:**
+  - `python3 scripts/build.py && python3 scripts/build.py --verify` exited `0`: `17 HTML files checked, 9 distinct titles (index + 8 recipients), 16/16 card outputs match archive verbatim, 1 placeholder/photo per card, all local refs & decor budgets OK`.
+  - Local HTTP subpath check (`http://127.0.0.1:8766/happy-new-year/`): `17 routes, 19 unique local assets, 0 errors` (tested both before and after Phase 1 cleanup).
+  - Full headless Chrome (CDP) suite across all 8 cards (alternating `/slug/` and `/slug.html` routes), `index.html`, and `prefers-reduced-motion: reduce`: all passed with `0` console errors, `0` failed local requests, `1` `.photo-placeholder` per card, `0` broken images, focus handoff (`#greeting-title` ↔ `[data-open-card]`), `Escape` close, ambient pause/play toggle, and zero horizontal overflow at `320×640`, `390×844`, `768×1024`, and `1440×900`.
+  - Visual screenshot review caught and fixed: `marta` envelope label contrast (`#242640` on ivory) & stamp placement, `padliuntii` tachometer `2027` placement below the needle hub, mobile `ALPINE STAGE` stripe width, car image edge mask fade, `mother` contour bounds (`inset: 0`) & `.ambient-toggle` right margin at `390px` (re-verified `right: 378 / 390` across all 8 cards), and transparent RGBA cutouts for all 5 light watercolor spot illustrations.
 
-- **Verified live GitHub Pages URL:** `https://fradid.github.io/happy-new-year/` returned HTTP `200` on `/`, `/nika/`, `/nika.html`, and `/assets/images/og-cover.png` (`index.html` content length `0xd68` / `3432` bytes matches local build). `siteUrl` in `data/recipients.json` is now set to `"https://fradid.github.io/happy-new-year"` and HTML files rebuilt with absolute `og:image` URLs.
-- **What has not been implemented or tested yet:**
-  - **Phase 2 unique visual worlds** (`assets/css/base.css`, `assets/css/themes/<slug>.css`, `assets/js/core.js`, bespoke SVG/Hybrid decorative assets, unique layouts/envelopes/photo frames).
-  - **Real personal photos:** All 8 cards currently show photo placeholders (`0` photos exist on disk).
-  - **Messaging-app crawler preview fetch:** Absolute `og:image` tags are now built locally; verify live Telegram/Viber/WhatsApp previews after pushing the rebuilt HTML.
-  - **Cross-browser manual device testing:** Tested in headless Chrome only (not yet verified on real iOS Safari / Android Chrome / Firefox or inside Telegram/Viber in-app browsers).
-  - **Git sync status:** Local `main` (`3aad8b7`) is behind `origin/main` by 2 commits (`0e2bb16 Create CNAME`, `9eb3023 Delete CNAME`, so no custom `CNAME` is currently active). `phase2_concepts.md` and `PROJECT_CONTEXT.md` are untracked, and `data/recipients.json` plus the 17 rebuilt HTML files are modified locally.
+### Remaining before / after deployment
+- **Git commit & push:** Changes are currently uncommitted locally per user instructions. Commit and push to `origin/main` to publish Phase 2 to `https://fradid.github.io/happy-new-year/`.
+- **Real personal photos:** All 8 cards currently display intentional placeholders (`0` `portrait.webp` files on disk). Drop photos into `assets/images/<slug>/portrait.webp` when ready and rerun `python3 scripts/build.py && python3 scripts/build.py --verify`.
+- **Deferred greeting motifs:** `«нона»` (`nika`) and `«володька»` (`sofiia`) remain verbatim in text and intentionally omitted from decorative illustrations pending clarification.
+- **Live post-push checks & real devices:** Verify live GitHub Pages URLs and Telegram/Viber/WhatsApp OG link previews after pushing; test on physical iOS Safari / Android Chrome / in-app browsers.
 
 ### Current Project Structure
 ```text
 happy-new-year/
 ├── PROJECT_CONTEXT.md                # This handoff document
-├── phase2_concepts.md                # Full Phase 2 visual worlds proposal
+├── phase2_concepts.md                # Phase 2 visual worlds & final implementation notes
 ├── README.md                         # Project usage & deployment guide
 ├── index.html                        # Generated privacy-safe landing cover
 ├── <slug>.html                       # Generated card pages (./ asset prefix)
 ├── <slug>/index.html                 # Generated clean-URL aliases (../ asset prefix)
 ├── archive/                          # Original 8 untouched HTML files (for --verify)
 ├── data/
-│   └── recipients.json               # Single source of truth (year, siteUrl, recipients[])
+│   └── recipients.json               # Verbatim texts + siteUrl + per-recipient theme config
 ├── templates/
-│   ├── card.html                     # Phase 1 shared HTML template
-│   └── index.html                    # Landing page template
+│   ├── index.html                    # Landing page template
+│   ├── partials/
+│   │   ├── head_meta.html            # Shared SEO, OG, favicon, font, and <noscript> tags
+│   │   └── ambient_toggle.html       # Accessible pause/play ambient toggle
+│   └── themes/<slug>.html            # 8 distinct semantic card & envelope templates
 ├── scripts/
-│   └── build.py                      # Zero-dep static generator + --verify checker
+│   ├── build.py                      # Zero-dep static generator + strict --verify checker
+│   └── optimize_assets.py            # Pillow WebP resizer/compressor + size-budget report
 └── assets/
     ├── css/
-    │   ├── tokens.css                # Phase 1 palette, typography, per-recipient tints
-    │   ├── envelope.css              # Phase 1 shared envelope
-    │   └── card.css                  # Phase 1 shared card & photo placeholder
+    │   ├── base.css                  # Shared resets, focus/a11y, state hooks, reduced-motion
+    │   ├── landing.css               # Standalone landing page styles
+    │   └── themes/<slug>.css         # 8 independent visual worlds
     ├── js/
-    │   └── card.js                   # Phase 1 state machine, snow toggle, sparkles
+    │   └── core.js                   # State machine, focus handoff, Escape, ambient toggle, sparks
     └── images/
         ├── favicon.svg               # Forest-green/gold star favicon
         ├── og-cover.png              # 1200×630 Open Graph preview image
+        ├── decorations/<slug>/       # 7 optimized local decorative WebP assets (304.9 KB total)
         └── <slug>/.gitkeep           # Drop-in folders for portrait.webp
 ```
 
@@ -109,104 +113,52 @@ Original untouched greeting files live in `archive/` (and include the old inline
 
 ---
 
-## 4. Phase 2 — Design Concepts (Source: `phase2_concepts.md`)
+## 4. Phase 2 — Approved Final Decisions (Source: `phase2_concepts.md`)
 
-### Confirmed Decisions
-- **All 8 proposed visual worlds are approved** as described in `phase2_concepts.md`. No further design changes are requested before implementation.
-- **Hybrid illustration approach confirmed:** Bespoke generated **decorative** spot illustrations (NOT personal portraits) for `nika`, `yulia`, `mother`, and `sofiia`; crisp custom SVG/CSS worlds for `marta`, `father`, `sister`, and `padliuntii`.
-- **Confirmed recipient details:**
-  - **Ніка (`nika`):** `нона` refers to a cat. Cat-related decorative elements are appropriate.
-  - **Тато (`father`):** No additional hobbies or personal interests to include. Keep the Midnight Brass Gala concept (Art Deco and fireworks).
-  - **Софійка (`sofiia`):** `володька` refers to Sofiia's brothers. Preserve the original greeting verbatim; do not invent additional details or motifs about them.
-  - **Падлюнтій (`padliuntii`):** Cars, mountains, and snowboarding are all acceptable themes. Keep the existing concept unchanged.
-- Keep all 8 existing English slugs, dual URL formats (`/slug/` and `/slug.html`), privacy-safe `index.html`, verbatim Ukrainian texts, GitHub Pages compatibility, accessibility, reduced motion, and exactly one personal-photo placeholder per card.
+### Confirmed Design Direction
+- **All 8 visual worlds are implemented and verified locally.** Phase 1 legacy files (`tokens.css`, `envelope.css`, `card.css`, `card.js`, `templates/card.html`) have been removed after confirming zero remaining dependencies.
+- **Hybrid illustration approach approved:** Combine custom AI-generated **decorative** illustrations (optimized local WebP assets; zero personal portraits!) with tailored CSS/SVG elements, typography, textures, and individual layouts.
+- **Refined recipient-specific decisions:**
+  - **Ніка (`nika`):** Keep Cozy Tea Room & Vintage Thrift Boutique (matcha cream, terracotta, oolong brown), tea elements, vintage details, and cat-inspired motifs (supported by `як в котиків`, `киця`). **Do NOT incorporate the ambiguous reference to `«нона»` yet** (awaiting separate clarification).
+  - **Марта (`marta`):** Keep Celestial Twilight Travel Postcard (indigo-violet, lavender, ivory, champagne-gold) with celestial, travel, photography, and creative-progress atmosphere.
+  - **Мама (`mother`):** Keep Montenegro & 4000 m Alpine Travel Poster. Overall atmosphere must be **warm, uplifting, adventurous, and emotionally positive** — avoid an overly dark or serious look; communicate freedom, gratitude, family, and shared memories.
+  - **Тато (`father`):** Keep Midnight Navy & Brass Gala Invitation with elegant Art Deco details, brass accents, and festive fireworks. **Do not invent personal hobbies or interests.**
+  - **Сестричка (`sister`):** Keep Parisian Fashion Editorial (blush, pearl, rose-gold, berry) with a **festive New Year atmosphere**. Must feel like a **personal celebration, NOT a cosmetics or fashion brand website**.
+  - **Юля (`yulia`):** Keep Scottish Highlands Meadow & Fairy Farm with watercolor storybook atmosphere, animals, nature, travel, and winter-sports references.
+  - **Софійка (`sofiia`):** Keep Cozy Hygge Room & Fairy-Light Scrapbook. Keep the `100K` Brawl Stars reference as a **small, playful decorative detail** rather than the main visual focus. **Do NOT incorporate the ambiguous reference to `«володька»` yet** (awaiting separate clarification).
+  - **Падлюнтій (`padliuntii`):** Keep Midnight Motorsport & Alpine Night Drive with cars, **BMW-related humor**, mountains, and snowboarding. Keep **playful personality and humor**; avoid making it look like a serious professional racing website.
+- Preserve all 8 existing English slugs, dual URL formats (`/slug/` and `/slug.html`), privacy-safe `index.html`, verbatim Ukrainian texts, GitHub Pages compatibility, accessibility, reduced motion, and exactly one personal-photo placeholder per card.
 - Original 8 HTML files stay untouched in `archive/`.
-- Keep `fireworks: true` spirit on `father` and `padliuntii` (upgraded, restrained celebratory style).
 - Live GitHub Pages base URL verified as `https://fradid.github.io/happy-new-year` (no custom `CNAME` active).
 
-### Unresolved Questions
-None. All Phase 2 concepts and recipient clarifications are confirmed and ready for implementation.
+### Deferred References (Do Not Incorporate Visually Yet)
+1. **Ніка (`nika`) — `«нона»`:** Will be clarified separately by the user. Preserve verbatim in the greeting text; do not invent details or build visual motifs around it yet.
+2. **Софійка (`sofiia`) — `«володька»`:** Will be clarified separately by the user. Preserve verbatim in the greeting text; do not invent details or build visual motifs around it yet.
 
-### Visual Identity Summary for All 8 Recipients
-
-1. **`nika` — «Затишна чайна кімната»** (Cozy tea room & vintage thrift boutique)
-   - *Greeting cues:* Tea ceremonies, thrift-shop finds, cats (`киця`), `нона` (confirmed: a cat — cat-related decorative elements are appropriate), warm smile. (Archive: dog, cat, teacup.)
-   - *Palette:* Matcha cream `#f2ede2`, terracotta `#b55d42`, roasted oolong `#4e3528`, steamed milk `#fffaf3`, sage accent.
-   - *Background & layout:* Sunlit window light shafts on textured paper; asymmetric desktop scrapbook (letter + tilted side card), cozy mobile stack.
-   - *Typography:* `Cormorant Garamond` + `Manrope` + `Caveat` (tiny captions only).
-   - *Envelope & photo frame:* Craft-paper origami tea-pouch with terracotta ribbon band; taped Polaroid with tea-leaf corner.
-   - *Art & motion (Hybrid — generated spot art):* Steaming ceramic teapot/cup, curled-up cat, pressed tea leaves, vintage clothing-tag nod; gentle rising steam + sunlit dust motes.
-
-2. **`marta` — «Зоряна листівка з подорожі»** (Celestial twilight travel postcard)
-   - *Greeting cues:* Shining star/smile, English study & creative growth, moving abroad, travel, great shots, parents + cat & dog. (Archive: cat, dog, star.)
-   - *Palette:* Twilight indigo-violet `#1d1f3a` → `#34325c`, moonlight ivory `#f8f4ec`, lavender mist `#a9a3db`, champagne star-gold `#e6c67c`.
-   - *Background & layout:* Deep starry twilight sky + clouds; horizontal airmail postcard opening into split gallery.
-   - *Typography:* `Playfair Display` + `Onest` + `IBM Plex Mono` (stamp/coordinate numerals).
-   - *Envelope & photo frame:* Midnight airmail envelope with foil border & glowing star seal; 35mm film-strip frame with viewfinder ticks.
-   - *Art & motion (SVG/CSS):* Constellation linework, crescent moon, `AIR MAIL · 2027` postage stamp, tiny horizon cat & dog silhouettes; calm star twinkling + drifting clouds.
-
-3. **`mother` — «Гірська листівка з Чорногорії · 4000 м»** (Montenegro & alpine travel poster)
-   - *Greeting cues:* Building a sense of home after moving, trips she organized, climbing a 4000 m peak, independent Montenegro travel. (Archive: airplane, mountain, blossom.)
-   - *Palette:* Adriatic alpine teal `#cfe3ea` → `#8bb0b8`, pine shadow `#244348`, limestone cream `#fcf9f2`, sunrise apricot `#d99c72`.
-   - *Background & layout:* Full-bleed layered karst mountain hero leading into clean expedition-journal reading column.
-   - *Typography:* `Lora` + `Manrope`.
-   - *Envelope & photo frame:* Alpine travel-folio with contour-map lining & brass peak/compass seal; mounted vintage scenic postcard with `4000 m` stamp.
-   - *Art & motion (Hybrid — generated spot art):* Karst peaks illustration, topographic contour lines, gliding paper-plane arc, mountain wildflower; slow valley mist + gentle scroll parallax.
-
-4. **`father` — «Нічний новорічний салют»** (Midnight brass gala invitation)
-   - *Greeting cues:* Confidence, living in the present, horse-strong health, prosperity, best year ahead. Original `FW=1`. (Confirmed: no additional hobbies or interests; keep Midnight Brass Gala concept with Art Deco and fireworks.)
-   - *Palette:* Deep midnight navy `#101526` → `#182138`, brushed brass gold `#d4af64`, champagne ivory `#f6f0e2`.
-   - *Background & layout:* Architectural dark starry canvas with restrained Art-Deco glow; bold compact poster framing shorter greeting so it feels monumental.
-   - *Typography:* `Cormorant Garamond` + `Manrope`.
-   - *Envelope & photo frame:* Matte navy tuxedo-fold envelope with embossed gold crest seal `Т`; double-brass corner gallery portrait frame.
-   - *Art & motion (SVG/CSS):* Oversized `2027` Art-Deco crest, fine sunburst rays, upgraded champagne-gold firework arcs; dignified firework bursts + subtle metallic seal sheen.
-
-5. **`sister` — «Б'юті-едіторіал / Глянцевий журнал»** (Modern Parisian fashion & beauty editorial)
-   - *Greeting cues:* Mistakes as ingredient of success, summer/winter trips together, calm/nerves, dream job, glowing light makeup, photos & money. (Archive: lipstick, dress, handbag.)
-   - *Palette:* Luminous silk blush `#f4e5e6` → `#eed8da`, alabaster `#fffdfc`, espresso-plum `#3b1e29`, rose-gold `#b66e72`, berry `#8c3952`.
-   - *Background & layout:* Soft pearl-silk gradient + fine editorial gridlines; asymmetric magazine spread with masthead (`2027 · SPECIAL EDITION`).
-   - *Typography:* `Playfair Display` italic + `Inter` (or `Manrope`).
-   - *Envelope & photo frame:* Blush silk-ribbon letterfold with slim berry-rose belly band & pearl-rimmed seal; clean editorial portrait frame with shoot crop ticks.
-   - *Art & motion (SVG/CSS):* Minimalist ribbon & light-sparkle line art (no loud polka dots); pearlescent glints + graceful band slide reveal.
-
-6. **`yulia` — «Шотландські пагорби та казкова ферма»** (Whimsical Scottish Highlands meadow)
-   - *Greeting cues:* World travel, Scotland farm (`корівок, капібар, конячок, морських свинок`), radiant makeup, skating backwards/tricks, skiing/snowboarding. (Archive: cow, horse, hamster.)
-   - *Palette:* Highland moss sage `#dce8d3` → `#b6ccb0`, tartan pine `#2e462c`, oat cream `#fcfaf1`, buttercup gold `#d4a64a`, dusty rose `#c98c84`.
-   - *Background & layout:* Rolling misty Scottish hills + subtle translucent tartan ribbon trim; storybook postcard wrapping rounded cream journal sheet.
-   - *Typography:* `Lora` + `Comfortaa` accents + `Manrope` (note: do not use `Fraunces` — lacks Cyrillic).
-   - *Envelope & photo frame:* Botanical sage garden envelope with tartan trim & pine/clover seal; wooden-pinned polaroid with clover/hill accent.
-   - *Art & motion (Hybrid — generated spot art):* Highland cow & capybara vignette, ice-skate swirl divider, snow-dusted ski ridge nod; swaying mist, sparkles, spring bounce reveal.
-
-7. **`sofiia` — «Затишна зимова кімната»** (Cozy hygge room & fairy-light scrapbook)
-   - *Greeting cues:* Glow-up/self-care, overcoming anxiety, good relationships, `100к в бравлі`, `володька` (confirmed: Sofiia's brothers — preserve greeting verbatim without inventing additional details), photos/videos, money, great outfits. (Archive: candle, teddy bear, coffee cup.)
-   - *Palette:* Cashmere latte `#eadfd5` → `#dfd0c3`, toasted cocoa `#42332d`, candlelight amber `#d69854`, dusty mauve `#a86f6b`, soft cream `#fffcf7`.
-   - *Background & layout:* Warm candle-glow & fairy-light bokeh ambience; layered desk flatlay with soft arched cream diary sheet.
-   - *Typography:* `Lora` + `Manrope` + `Caveat` sticker notes.
-   - *Envelope & photo frame:* Cashmere pocket diary envelope with warm amber candle stamp; washi-taped snapshot with golden `100K` star-trophy sticker nod.
-   - *Art & motion (Hybrid — generated spot art):* Illustrated glowing candle & cozy cup/corner vignette, fairy-light garland; soft slow bokeh breathing (WCAG safe, never flashing).
-
-8. **`padliuntii` — «Нічний драйв · Альпійська траса»** (Midnight motorsport & alpine night drive)
-   - *Greeting cues:* Playful banter (`дурний падлюнтій`, `лільтус`), cheap fuel, beating a BMW driver (`вставити бмвісту`), money, big bright moments. Original `FW=1`. (Archive: snowboarder, red car, mountain — confirmed: cars, mountains, and snowboarding are all acceptable themes.)
-   - *Palette:* Midnight asphalt `#0c1624` → `#17263b`, racing crimson `#d1323d`, brushed aluminum `#99aab9`, frosty white `#f2f5f9`, amber glint `#e3a948`.
-   - *Background & layout:* Dark night road/mountain horizon + atmospheric light streaks; sleek diagonal motorsport poster with tachometer `2027` arc.
-   - *Typography:* `Unbounded` or `Montserrat` + `Manrope` + `JetBrains Mono` (all Cyrillic-capable).
-   - *Envelope & photo frame:* Matte carbon-slate folio with diagonal crimson racing stripe & gunmetal seal `П`; motorsport pit-pass / rally badge frame.
-   - *Art & motion (SVG/CSS):* Tachometer arc, racing stripe, mini fuel-drop / checkered-flag micro-badge, night ridge silhouette, upgraded crimson-and-gold firework sparks; crisp precision slide reveal.
+### Visual Worlds Summary (Full Detail in `phase2_concepts.md`)
+1. **`nika` — «Затишна чайна кімната»:** Matcha cream/terracotta/oolong; sunlit asymmetric scrapbook + tilted taped Polaroid; `Cormorant Garamond` + `Manrope` + `Caveat`; craft tea-pouch envelope; AI teapot/cup + curled cat + CSS/SVG sunbeams/tag/tape.
+2. **`marta` — «Зоряна листівка з подорожі»:** Twilight indigo-violet/lavender/ivory/champagne-gold; horizontal airmail postcard → split twilight gallery; `Playfair Display` + `Onest` + `IBM Plex Mono`; airmail envelope + star seal; 35mm film-strip frame; crisp CSS/SVG constellations, stamp, horizon pets.
+3. **`mother` — «Гірська листівка з Чорногорії · 4000 м»:** Bright Adriatic morning teal/limestone cream/sunrise apricot (warm & uplifting); full-bleed mountain panorama + expedition journal; `Lora` + `Manrope`; contour-lined travel-folio + brass compass seal; vintage postcard frame (`4000 m` stamp); AI karst mountain panorama + alpine blossom + CSS/SVG contours/paper-plane arc.
+4. **`father` — «Нічний новорічний салют»:** Midnight navy/brushed brass/champagne ivory; monumental Art Deco gala poster framing shorter greeting; `Cormorant Garamond` + `Manrope`; tuxedo-fold envelope + crest seal `Т`; double-brass gallery frame; CSS/SVG Art Deco + restrained gold fireworks canvas.
+5. **`sister` — «Б'юті-едіторіал / Глянцевий журнал»:** Luminous blush-pearl/alabaster/rose-gold/berry; personal festive magazine spread (`ОСОБИСТИЙ ВИПУСК · 2027`, never brand/ad-like); `Playfair Display` italic + `Manrope`; blush ribbon letterfold + pearl seal; crop-marked portrait mat + sparkles; crisp CSS/SVG.
+6. **`yulia` — «Шотландські пагорби та казкова ферма»:** Highland moss sage/oat cream/tartan pine/buttercup gold; watercolor rolling hills + rounded storybook sheet; `Lora` + `Comfortaa` + `Manrope`; botanical sage tartan-trimmed envelope; wooden-pinned polaroid; AI Highland cow & capybara watercolor + clover cluster + CSS/SVG hills/tartan/skate swirl.
+7. **`sofiia` — «Затишна зимова кімната»:** Cashmere latte/soft cream/candle amber/dusty mauve; cozy fairy-light flatlay + arched diary sheet; `Lora` + `Manrope` + `Caveat`; cashmere pocket envelope + amber candle stamp; washi-taped snapshot + tiny playful `100K` star-trophy sticker; AI glowing candle/mug vignette + CSS/SVG bokeh garland/tape/badge.
+8. **`padliuntii` — «Нічний драйв · Альпійська траса»:** Midnight asphalt/racing crimson/frosty white/amber glint (playful, not pro-racing); diagonal poster with tachometer `2027` arc; `Unbounded` + `Manrope` + `JetBrains Mono`; carbon-slate folio + crimson stripe + gunmetal seal `П`; rally/lift-pass frame; optional stylized AI red-car/snowboard alpine graphic + playful CSS/SVG badges/gauges + sparks canvas.
 
 ---
 
 ## 5. Non-Negotiable Design & Engineering Requirements
 
 - **Truly unique visual composition per recipient:** Never reuse one shared card layout with swapped colors. Differences must be immediately visible on load.
-- **Hybrid illustration approach:** Generated decorative assets only for `nika`, `yulia`, `mother`, `sofiia`; custom SVG/CSS for `marta`, `father`, `sister`, `padliuntii`. Optimize generated rasters to local WebP/PNG.
-- **No personal portraits:** Never generate, search, or download real/stock portraits or decorative people photos.
-- **Exactly one personal-photo placeholder per card:** Styled uniquely inside each world, ready for future `assets/images/<slug>/portrait.webp` drop-in (`object-fit: cover`, configurable `objectPosition`, zero broken `<img>` tags while absent).
+- **Hybrid illustration approach:** Optimized local AI-generated decorative WebP spot art paired with crisp custom CSS/SVG. Exact per-card asset split lives in the Phase 2 implementation plan and `phase2_concepts.md`.
+- **No personal portraits:** Never generate, search, or download real/stock portraits or substitute people for personal photos.
+- **Exactly one personal-photo placeholder per card:** Styled uniquely inside each world, mapped to `assets/images/<slug>/portrait.webp` (`object-fit: cover`, configurable `objectPosition`, zero broken `<img>` tags while absent).
 - **100% verbatim Ukrainian greeting texts:** Never rewrite, fix typos, shorten, alter punctuation/apostrophes/quotes, or strip emojis inside greetings.
-- **Dual URL support:** Preserve both `/<slug>/` (`<slug>/index.html`, `../` prefix) and `/<slug>.html` (`./` prefix) with direct HTTP 200 static HTML and static OG tags (no JS redirects).
-- **GitHub Pages compatibility:** No hardcoded `/happy-new-year/` or root-relative `/assets/` paths in HTML.
+- **Dual URL support:** Preserve both `/<slug>/` (`<slug>/index.html`, `../` prefix) and `/<slug>.html` (`./` prefix) with direct HTTP `200` static HTML and static OG tags (no JS redirects).
+- **GitHub Pages compatibility:** No hardcoded `/happy-new-year/` links or root-relative `/assets/` paths in HTML (only inside configured `siteUrl` for absolute `og:image`).
 - **Responsive, accessible, reduced-motion safe:** Mobile-first (`320px`, `390px`, `768px`, `1440px`, zero horizontal overflow), `100dvh`, WCAG AA contrast, semantic native buttons, `:focus-visible` outlines, `Escape` close, focus handoff, pause control for continuous ambient motion (omit `aria-pressed` when button text toggles), and full `prefers-reduced-motion: reduce` support (never leave content stuck at `opacity: 0`).
 - **Privacy:** `index.html` stays neutral with no recipient list; `<meta>` / OG tags never leak private greeting text.
-- **Minimal dependencies:** Pure HTML/CSS/vanilla JS + Python 3 stdlib generator.
+- **Minimal dependencies:** Pure HTML/CSS/vanilla JS + Python 3 stdlib generator (Pillow only for image optimization/OG generation).
 
 ---
 
@@ -215,52 +167,57 @@ None. All Phase 2 concepts and recipient clarifications are confirmed and ready 
 Target refactor from Phase 1's shared stylesheet/template into a modular theme architecture:
 
 ```text
-data/recipients.json          # Adds per-recipient `theme` config (layout, envelopeVariant,
-                              # photoFrame, motion, fonts, decorativeAssets) alongside verbatim text
+data/recipients.json          # Adds per-recipient `theme` metadata (template, stylesheet,
+                              # fonts, effects, decorations[]) alongside verbatim greeting text
 templates/
 ├── index.html                # Privacy-safe landing cover
-└── themes/<slug>.html        # (or section partials) distinct envelope + hero + layout + photo-frame markup
+├── partials/                 # Shared SEO/head metadata snippet & auto photo/placeholder helper
+└── themes/<slug>.html        # 8 distinct semantic HTML structures (envelope, hero, layout, frame)
 assets/
 ├── css/
-│   ├── base.css              # Shared resets, focus/a11y helpers, state hooks, snow/reduced-motion base
+│   ├── base.css              # Shared resets, focus/a11y helpers, state hooks, ambient-toggle, reduced-motion base
 │   └── themes/<slug>.css     # 8 independent visual worlds (layout, palette, fonts, envelope, frame, motion)
 ├── js/
-│   └── core.js               # Shared envelope state machine, focus handoff, Escape, reduced-motion, optional effects
+│   └── core.js               # Shared envelope state machine, focus handoff, Escape, reduced-motion,
+│                             # ambient pause toggle, opt-in particle/firework effects
 └── images/
     ├── favicon.svg
     ├── og-cover.png
-    ├── decorations/<slug>/   # Bespoke decorative WebP/PNG/SVG assets for hybrid cards (nika, yulia, mother, sofiia)
+    ├── decorations/<slug>/   # Optimized local WebP decorative spot art (and optional SVG files)
     └── <slug>/portrait.webp  # Future real personal photo target (auto-detected by build.py)
-scripts/build.py              # Reads theme config + partials, generates index.html + 16 card HTML files, verifies verbatim texts
+scripts/
+├── build.py                  # Reads theme config + partials, generates index.html + 16 card HTML files, verifies verbatim texts
+└── optimize_assets.py        # Pillow WebP resizer/compressor (max width, quality, alpha preservation, size budget report)
 ```
 
-- **Note on Phase 1 migration:** Keep `assets/css/tokens.css`, `envelope.css`, `card.css`, and `assets/js/card.js` intact until Phase 2 equivalents are built and verified, then remove superseded files cleanly in the same wave.
-- **Adding a new recipient:** Create `assets/images/<slug>/` (plus optional `assets/images/decorations/<slug>/`), add `assets/css/themes/<slug>.css` (and markup partial if custom), append entry to `data/recipients.json`, run `python3 scripts/build.py && python3 scripts/build.py --verify`.
+- **Phase 1 migration note:** Keep Phase 1 files (`tokens.css`, `envelope.css`, `card.css`, `card.js`, `templates/card.html`) intact while building Phase 2; migrate all 8 cards and remove superseded Phase 1 files in the cleanup step once all checks pass.
+- **Note on landing page:** Keep `index.html` styled cleanly using `base.css` + a tiny `assets/css/landing.css` (or inline critical landing rules) so removing Phase 1 `card.css` never breaks `index.html`.
+- **Adding a new recipient:** Add `assets/images/<slug>/`, optional `assets/images/decorations/<slug>/`, `templates/themes/<slug>.html`, `assets/css/themes/<slug>.css`, append entry to `data/recipients.json`, run `python3 scripts/build.py && python3 scripts/build.py --verify`.
 - **Replacing a portrait placeholder:** Drop `portrait.webp` (`800–1200 px` wide) into `assets/images/<slug>/`, adjust `photo.objectPosition` (and optionally `aspectRatio`) in `data/recipients.json`, rerun `build.py` + `--verify`.
 
 ---
 
 ## 7. Remaining Work & Prioritized Checklist
 
-1. ~~**Finish confirming Phase 2 concepts:**~~ Done — all 8 visual worlds, Hybrid illustration approach, and recipient clarifications are approved and recorded.
-2. **Create and optimize decorative assets:** Generate bespoke decorative (non-portrait) spot art for `nika`, `yulia`, `mother`, `sofiia` into `assets/images/decorations/<slug>/` and craft clean custom SVGs for `marta`, `father`, `sister`, `padliuntii`.
-3. **Implement modular Phase 2 architecture:** Refactor into `assets/css/base.css`, `assets/js/core.js`, theme markup templates/partials, and `scripts/build.py` theme rendering while keeping `--verify` strict.
-4. **Build all 8 unique visual worlds:** Implement `assets/css/themes/<slug>.css` one card at a time with distinct layouts, backgrounds, Google Font pairings (Ukrainian Cyrillic verified!), envelopes, photo frames, and motion signatures.
-5. **Preserve all original greeting texts:** Confirm `python3 scripts/build.py --verify` passes `16/16` verbatim checks against `archive/` after every batch.
-6. **Verify all 8 cards visually and functionally:** Run headless/live browser checks across all 8 recipients (closed envelope + open card + photo placeholder + close/Escape + focus + reduced motion + overflow at `320px`, `390px`, `768px`, `1440px` + `0` console/network errors). Inspect screenshots for every single card so none look generic or alike.
-7. **Verify live GitHub Pages deployment & previews:** After pushing Phase 2, re-verify `/happy-new-year/<slug>/`, `/happy-new-year/<slug>.html`, and live Open Graph previews (`siteUrl` is already set to `https://fradid.github.io/happy-new-year`).
-8. **Update `README.md`:** Document the new Phase 2 theme architecture (`base.css`, `themes/<slug>.css`, `core.js`, `decorations/`), asset replacement, and final deployment steps.
+1. ~~**Finalize documentation & approval criteria:**~~ Done.
+2. ~~**Generate & optimize Hybrid decorative assets:**~~ Done (`7` WebP assets, `304.9 KB` total; `nika/teapot-cup` cleanly substituted with custom inline SVG + CSS steam after image-model 429 quota error).
+3. ~~**Implement modular Phase 2 foundation:**~~ Done (`base.css`, `landing.css`, `core.js`, `templates/partials/`, `build.py` + strict `--verify`).
+4. ~~**Build all 8 unique visual worlds:**~~ Done (`nika`, `mother`, `yulia`, `sofiia`, `marta`, `father`, `sister`, `padliuntii`).
+5. ~~**Remove superseded Phase 1 files cleanly:**~~ Done after confirming zero dependencies across generated HTML and `build.py`.
+6. ~~**Verify all 8 cards visually & functionally locally:**~~ Done (`build.py --verify`, 17-route HTTP subpath check, full 8-card headless Chrome suite + visual screenshot polish pass).
+7. **Commit & push to GitHub Pages:** After user approval, commit and push to `main`, then verify live `https://fradid.github.io/happy-new-year/<slug>/`, `.html` routes, decorative WebPs, and Telegram/Viber/WhatsApp OG previews.
+8. **Optional future updates:** Drop real portraits into `assets/images/<slug>/portrait.webp`, rebuild/verify, and clarify `«нона»` / `«володька»` if you want extra motifs added later.
 
 ---
 
 ## Instructions for the Next AI Agent
 
-1. **Read `PROJECT_CONTEXT.md` first**, then read `phase2_concepts.md` in the project root.
-2. **Inspect the current working tree and `git status` / `git log -n 5`** before changing anything so you build accurately from the live state.
+1. **Read `PROJECT_CONTEXT.md` first**, then `phase2_concepts.md`.
+2. **Inspect `git status` / `git log -n 5`** before changing anything so you build accurately from the live state.
 3. **Do not repeat the initial project audit** unless a specific file contradicts this document.
-4. **Do not overwrite or delete working Phase 1 files** without replacing and verifying them cleanly.
-5. **Proceed directly with the approved Phase 2 concepts:** All 8 visual worlds, the Hybrid illustration approach, and all recipient clarifications are finalized (no need to re-ask).
+4. **Do not incorporate `«нона»` (`nika`) or `«володька»` (`sofiia`) visually** until the user clarifies them separately. Keep both verbatim inside the greeting text.
+5. **Never generate or insert personal portraits.** Keep exactly one personal-photo placeholder per card.
 6. **Never modify original Ukrainian greeting texts** and never delete `archive/`. Always keep `python3 scripts/build.py --verify` green.
-7. **Never generate or insert personal portraits.** Keep exactly one personal-photo placeholder per card.
-8. **Complete the approved Phase 2 direction** (8 distinct visual worlds, Hybrid illustration approach) rather than proposing a brand-new direction from scratch.
-9. **Keep solutions lean:** No npm frameworks, no unnecessary libraries, no redundant audits or wasted turns/credits. Reuse `scripts/build.py`, `core.js`, and `base.css`, and put creative effort into making each card genuinely unforgettable.
+7. **Do not overwrite or delete working Phase 1 files** until Phase 2 replacements are built and verified across `index.html` and all 8 cards.
+8. **Complete the approved Phase 2 direction** (8 genuinely distinct visual worlds, Hybrid illustration approach) rather than proposing a new direction from scratch.
+9. **Keep solutions lean:** Zero npm packages, zero runtime frameworks, optimized WebP decorative assets, shared `core.js` and `base.css`, and full visual quality across every card.

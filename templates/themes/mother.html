@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk">
+<head>
+{{headMeta}}
+</head>
+<body class="theme-mother" data-recipient="mother" data-ambient="on">
+  <div class="mother-sky-mist ambient-anim" aria-hidden="true"></div>
+{{ambientToggleHtml}}
+
+  <main class="card-stage mother-stage" data-card-stage data-state="closed" data-open-duration="{{openDuration}}" data-close-duration="{{closeDuration}}" data-fireworks="{{fireworks}}">
+    <div class="envelope-view mother-env-view">
+      <p class="mother-env-kicker" aria-hidden="true">Чорногорія · 4000 м · {{year}}</p>
+      <button type="button" class="mother-folio-btn" data-open-card aria-label="Відкрити листівку {{envelopeLabel}}">
+        <span class="mother-folio" aria-hidden="true">
+          <span class="mother-folio__back"></span>
+          <span class="mother-folio__contours"></span>
+          <span class="mother-folio__card">
+            <span class="mother-folio__card-title">4000 м</span>
+          </span>
+          <span class="mother-folio__pocket"></span>
+          <span class="mother-folio__band"></span>
+          <span class="mother-folio__flap"></span>
+          <span class="mother-folio__address">{{envelopeLabel}}</span>
+          <span class="mother-folio__stamp">
+            <svg viewBox="0 0 36 36" fill="none">
+              <circle cx="18" cy="18" r="15" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M9 24l6.5-11 4.5 7 3-4 4 8H9Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="mother-folio__seal">
+            <span>{{sealMark}}</span>
+          </span>
+        </span>
+        <span class="mother-invite">{{inviteText}}</span>
+      </button>
+    </div>
+
+    <article class="card-view mother-card-view" aria-labelledby="greeting-title">
+      <section class="mother-hero">
+        <img
+          class="mother-hero__img"
+          src="{{prefix}}assets/images/decorations/mother/montenegro-peaks.webp"
+          alt=""
+          aria-hidden="true"
+          width="1344"
+          height="756"
+          decoding="async"
+        >
+        <svg class="mother-flight-arc" viewBox="0 0 800 180" fill="none" aria-hidden="true">
+          <path d="M36 138 Q 290 12 690 66" stroke="#2f5d62" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="6 8"/>
+          <path d="M680 57 L716 69 L685 83 L690 69 Z" fill="#d99c72" stroke="#244348" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+        <div class="mother-hero__fade" aria-hidden="true"></div>
+        <div class="mother-hero__overlay">
+          <p class="mother-badge">Подорожі · Свобода · Дім · {{year}}</p>
+        </div>
+      </section>
+
+      <div class="mother-journal">
+        <div class="mother-contours-bg" aria-hidden="true"></div>
+
+        <header class="mother-header">
+          <h1 id="greeting-title" class="mother-title" data-greeting-title tabindex="-1">{{heading}}</h1>
+          <div class="mother-horizon-rule" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 42 18" fill="none"><path d="M2 15L14 3l8 9 7-6 11 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span></span>
+          </div>
+        </header>
+
+        <div class="mother-body" data-greeting-body>
+{{paragraphsHtml}}
+        </div>
+
+        <figure class="photo-frame mother-postcard {{photoStateClass}}">
+          <span class="mother-corner mother-corner--tl" aria-hidden="true"></span>
+          <span class="mother-corner mother-corner--br" aria-hidden="true"></span>
+          <div class="mother-altitude-stamp" aria-hidden="true">
+            <span class="mother-altitude-stamp__top">ВЕРШИНА</span>
+            <strong>4000 м</strong>
+            <span class="mother-altitude-stamp__year">{{year}}</span>
+          </div>
+          <div class="mother-postcard__window">
+            {{photoInnerHtml}}
+          </div>
+          <figcaption class="mother-postcard__caption" aria-hidden="true">Наступна подорож · {{year}}</figcaption>
+        </figure>
+
+        <footer class="mother-footer">
+          <img
+            class="mother-blossom"
+            src="{{prefix}}assets/images/decorations/mother/alpine-blossom.webp"
+            alt=""
+            aria-hidden="true"
+            width="182"
+            height="252"
+            loading="lazy"
+            decoding="async"
+          >
+          <p class="mother-closing" data-greeting-closing>{{closing}}</p>
+          <button type="button" class="close-card-btn mother-close-btn" data-close-card>Скласти листівку</button>
+        </footer>
+      </div>
+    </article>
+  </main>
+
+  <script src="{{prefix}}assets/js/core.js" defer></script>
+</body>
+</html>

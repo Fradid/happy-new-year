@@ -1,0 +1,206 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring, #234236);
+  outline-offset: 4px;
+}
+
+.fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.ambient-toggle {
+  position: fixed;
+  top: max(0.75rem, env(safe-area-inset-top));
+  right: max(0.75rem, env(safe-area-inset-right));
+  max-width: calc(100vw - 1.5rem);
+  z-index: 40;
+  appearance: none;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--toggle-border, rgba(46, 38, 32, 0.2));
+  background: var(--toggle-bg, rgba(253, 251, 247, 0.88));
+  color: var(--toggle-ink, #4a3f35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-ui, "Manrope", system-ui, sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ambient-toggle:hover {
+  border-color: var(--toggle-accent, currentColor);
+}
+
+.ambient-toggle__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--toggle-accent, currentColor);
+  flex-shrink: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+body[data-ambient="off"] .ambient-toggle__dot {
+  opacity: 0.32;
+  transform: scale(0.8);
+}
+
+body[data-ambient="off"] .ambient-anim {
+  animation-play-state: paused !important;
+  opacity: 0.35;
+}
+
+.card-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.card-stage[data-state="closed"] .card-view {
+  display: none;
+}
+
+.card-stage[data-state="opening"] .card-view {
+  display: none;
+}
+
+.card-stage[data-state="open"] .envelope-view,
+.card-stage[data-state="closing"] .envelope-view {
+  display: none;
+}
+
+.card-stage[data-state="open"] .card-view,
+.card-stage[data-state="closing"] .card-view {
+  display: block;
+}
+
+.card-stage[data-state="closing"] .card-view {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-greeting-title]:focus {
+  outline: none;
+}
+
+[data-greeting-title]:focus-visible {
+  outline: 1.5px solid var(--focus-ring, currentColor);
+  outline-offset: 8px;
+  border-radius: 4px;
+}
+
+.photo-frame {
+  margin: 0;
+}
+
+.photo-frame__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--photo-aspect, 4 / 5);
+  object-fit: cover;
+  object-position: var(--photo-position, 50% 25%);
+}
+
+.photo-placeholder {
+  width: 100%;
+  aspect-ratio: var(--photo-aspect, 4 / 5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+}
+
+.close-card-btn {
+  appearance: none;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  font-family: var(--font-ui, "Manrope", system-ui, sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-toggle,
+  .fireworks-canvas {
+    display: none !important;
+  }
+
+  .ambient-anim {
+    animation: none !important;
+  }
+
+  .envelope-view,
+  .card-view,
+  .close-card-btn {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .ambient-toggle,
+  .close-card-btn,
+  .photo-frame {
+    border: 1px solid CanvasText;
+  }
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: 3px solid Highlight;
+  }
+}
