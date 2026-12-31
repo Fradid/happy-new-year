@@ -316,9 +316,9 @@ def verify_all() -> int:
             errors.append(f"{rel}: contains claude:search meta tag")
         if "data:image/" in raw:
             errors.append(f"{rel}: contains inline data:image base64 data")
-        if "/happy-new-year/" in raw:
-            if not (site_url and "/happy-new-year/" in site_url):
-                errors.append(f"{rel}: contains hardcoded /happy-new-year/ path")
+        raw_without_site_url = raw.replace(site_url.rstrip("/") + "/", "") if site_url else raw
+        if "/happy-new-year/" in raw_without_site_url:
+            errors.append(f"{rel}: contains hardcoded /happy-new-year/ path")
         if re.search(r'(?:href|src|content)="/assets/', raw):
             errors.append(f"{rel}: contains root-relative /assets/ path")
 
