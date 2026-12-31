@@ -19,7 +19,8 @@ Every card keeps its **exact original Ukrainian greeting text**, existing URLs (
 | **Сестричка** (`sister`) | Festive Parisian fashion editorial (personal celebration) | Luminous pearl-blush silk & fine celebratory light | Asymmetric personal-edition spread with festive masthead | `Playfair Display` italic + `Manrope` | Editorial portrait mat with soft crop marks & sparkle | Blush silk-ribbon letterfold with berry belly band & pearl seal | CSS/SVG (ribbon art, gridlines, festive stars, crop marks) |
 | **Юля** (`yulia`) | Scottish Highlands meadow & fairy farm | Misty sage watercolor hills & faint tartan accent | Storybook watercolor postcard wrapping rounded oat-cream sheet | `Lora` + `Comfortaa` accents + `Manrope` | Wooden-pinned polaroid with clover & hill border | Botanical sage garden envelope with tartan trim & clover seal | AI watercolor spot art (Highland hills + cow & capybara vignette) + CSS/SVG (tartan ribbon, skate swirl, ski ridge) |
 | **Софійка** (`sofiia`) | Cozy hygge room & fairy-light scrapbook | Warm latte cashmere & glowing amber bokeh | Layered desk flatlay with fairy-light garland & arched diary sheet | `Lora` + `Manrope` + `Caveat` micro-notes | Washi-taped snapshot + tiny playful `100K` star-trophy sticker | Cashmere pocket letter with warm amber candle stamp | AI cozy spot art (candle + ceramic mug vignette) + CSS/SVG (bokeh garland, washi tape, mini `100K` badge) |
-| **Падлюнтій** (`padliuntii`) | Playful midnight motorsport & alpine night drive | Deep asphalt navy, alpine ridge & playful light streaks | Cheeky diagonal poster with tachometer `2027` arc | `Unbounded` + `Manrope` + `JetBrains Mono` | Playful pit-pass / rally badge frame | Carbon-slate folio with crimson stripe & gunmetal seal `П` | AI spot art (optional tiny stylized red sports car / alpine crest? No — crisp playful SVG/CSS keeps humor razor-sharp!) + CSS/SVG + canvas sparks |
+| **Падлюнтій** (`padliuntii`) | Playful midnight motorsport & alpine night drive | Deep asphalt navy, alpine ridge & playful light streaks | Cheeky diagonal poster with tachometer `2027` arc | `Unbounded` + `Manrope` + `JetBrains Mono` | Playful pit-pass / rally badge frame | Carbon-slate folio with crimson stripe & gunmetal seal `П` | AI spot art (`alpine-car-spot.webp`) + CSS/SVG + canvas sparks |
+| **Уля** (`ulia`) | Plum & citrus celebration ticket (godmother) | Rich warm plum with subtle sunlit citrus & confetti flecks | Scalloped festive ticket with top citrus-slice banner | `Comfortaa` + `Lora` + `Manrope` | Lemon-rimmed arched portrait frame (`Зі святом!` ribbon) | Striped citrus packet with tangerine flap & lemon seal `У` | Pure CSS/SVG (citrus slices, scalloped borders, confetti) + fireworks canvas |
 
 ---
 
@@ -160,6 +161,19 @@ Every card keeps its **exact original Ukrainian greeting text**, existing URLs (
 
 ---
 
+### 9. Уля (`ulia`) — «Цитрусове свято · Теплий феєрверк»
+
+- **Art direction:** Joyful, warm, sparkly plum-and-citrus celebration honoring the godmother (`улюблена хрещена`). Grounded directly in `archive/З Новим роком, Улю!.html` (deep plum `#3a0f45`, tangerine `#e0531f`, cream `#fff9ef`, lemon/party stickers `🎉 🍋 🥳 ✨`, `FW=1` fireworks, and her warm humorous greeting).
+- **Composition & layout:** Festive scalloped celebration ticket on a rich plum backdrop: top inline SVG citrus-slice banner (lemon, clementine, leaves, confetti), centered `Comfortaa` heading, balanced two-column message + arched portrait frame, confetti dot divider, warm `Lora` italic closing wish.
+- **Color palette:** Royal plum `#3b1347` → `#260a2f`, sunlit cream `#fff9ef`, tangerine `#d9511e`, lemon zest `#f3c63f`, soft lemon glow `#fff4cc`, citrus leaf `#467849`.
+- **Typography:** `Comfortaa` (display headings & envelope label, honoring her original font), `Lora` (italic closing), `Manrope` (crisp readable body).
+- **Decorative illustrations (Pure CSS/SVG):** Custom inline SVG lemon & clementine slices with botanical leaves, scalloped citrus top/bottom ticket bands, drifting subtle confetti flecks, confetti dot rule. Zero extra raster KB.
+- **Envelope design:** Cream citrus-striped packet envelope with bold tangerine flap, tri-color citrus bottom band, and stitched lemon-yellow seal `У`.
+- **Personal photo-frame treatment:** Rounded-top arched cameo frame rimmed in lemon gold with a `"Зі святом!"` tangerine ribbon pill overlapping the arch crown. Placeholder reads `Місце для особистого фото`.
+- **Motion direction:** Playful gentle floating confetti flecks + brief celebratory lemon/tangerine/cream/green firework bursts on open (`fireworks: true`, matching original `FW=1`). Static under `prefers-reduced-motion`.
+
+---
+
 ## Implementation Status
 
-All 8 visual worlds listed above are **implemented and verified locally** in `templates/themes/<slug>.html` and `assets/css/themes/<slug>.css`, using `assets/css/base.css`, `assets/js/core.js`, and 7 optimized local decorative WebP files (`304.9 KB` total). Phase 1 legacy files (`tokens.css`, `envelope.css`, `card.css`, `card.js`, `templates/card.html`) have been removed. `python3 scripts/build.py --verify`, local HTTP subpath checks (`17` routes, `19` unique assets, `0` errors), and headless Chrome desktop/mobile tests all pass. See `PROJECT_CONTEXT.md` for deployment checklist.
+All 9 visual worlds listed above are **implemented and verified locally** in `templates/themes/<slug>.html` and `assets/css/themes/<slug>.css`, using `assets/css/base.css`, `assets/js/core.js`, and 7 optimized local decorative WebP files (`304.9 KB` total). Phase 1 legacy files (`tokens.css`, `envelope.css`, `card.css`, `card.js`, `templates/card.html`) have been removed. `python3 scripts/build.py --verify` (`19` HTML files, `18/18` verbatim matches), local HTTP subpath checks (`19` routes, `20` unique assets, `0` errors), and headless Chrome tests all pass. See `PROJECT_CONTEXT.md` for deployment checklist.

@@ -1,6 +1,6 @@
 # Happy New Year — Personalized New Year Greeting Cards
 
-A static, zero-dependency greeting-cards site built with plain HTML, CSS, vanilla JavaScript, and a Python 3 generator (`scripts/build.py`). Each of the 8 recipients has a distinct visual world — custom layout, background, palette, typography, envelope animation, photo-frame design, and Hybrid decorative art (optimized local WebP illustrations + CSS/SVG).
+A static, zero-dependency greeting-cards site built with plain HTML, CSS, vanilla JavaScript, and a Python 3 generator (`scripts/build.py`). Each of the 9 recipients has a distinct visual world — custom layout, background, palette, typography, envelope animation, photo-frame design, and Hybrid decorative art (optimized local WebP illustrations + CSS/SVG).
 
 ## Project Structure
 

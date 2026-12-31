@@ -319,6 +319,43 @@
           "assets/images/decorations/padliuntii/alpine-car-spot.webp"
         ]
       }
+    },
+    {
+      "slug": "ulia",
+      "sourceFile": "З Новим роком, Улю!.html",
+      "recipientName": "Уля",
+      "envelopeLabel": "для Улі",
+      "inviteText": "Натисніть, щоб відкрити листівку",
+      "pageTitle": "Новорічна листівка для Улі",
+      "metaDescription": "Особисте новорічне привітання для хрещеної Улі.",
+      "accent": "ulia",
+      "sealMark": "У",
+      "fireworks": true,
+      "photo": {
+        "src": "assets/images/ulia/portrait.webp",
+        "alt": "Особисте фото — для Улі",
+        "objectPosition": "50% 25%",
+        "aspectRatio": "4 / 5"
+      },
+      "heading": "вітаю з Новим роком!",
+      "paragraphs": [
+        "перш за все хотілося б подякувати за всі ті роки, які я жив у вас - це був не найгірший варіант ахах подякувати за ваші повчання, віру і підтримку. тому бажаю вам побільше кінського титанового здоровʼя, але не для того, щоб розбирати рибу чи коптити кобаси, а для того щоб приділяти час собі та своїм дітям.",
+        "бажаю і надалі залишатися такою смішнявкою, веселою і ізюминкою ахах бажаю, щоб діти все-таки навчилися допомагати вам, цінувати вашу працю і не пащикувати.",
+        "наостанок хотілося б побажати побільше файних і яскравих моментів в новому році. нехай він запамʼятається як один з найкращих."
+      ],
+      "closing": "з новим роком, улюблена хрещена!",
+      "theme": {
+        "template": "themes/ulia.html",
+        "stylesheet": "assets/css/themes/ulia.css",
+        "colorScheme": "dark",
+        "themeColor": "#3b1347",
+        "googleFontsUrl": "https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;600&family=Lora:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600&display=swap",
+        "openDuration": 720,
+        "closeDuration": 280,
+        "hasAmbient": true,
+        "fireworks": true,
+        "decorations": []
+      }
     }
   ]
 }
